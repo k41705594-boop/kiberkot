@@ -224,6 +224,8 @@ dialog.ord::backdrop{background:rgba(14,13,12,.62);backdrop-filter:blur(8px)}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
+<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r)return}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114879700,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114879700" style="position:absolute;left:-9999px" alt=""></div></noscript>
 </head>
 <body id="top">
 
@@ -429,7 +431,7 @@ const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
 function openOrder(svc,msg){
   if(svc){const r=f.querySelector('input[name=svc][value="'+svc+'"]');if(r)r.checked=true;}
   if(msg)f.msg.value=msg;
-  $('ofb').style.display='';$('ook').style.display='none';dlg.showModal();
+  $('ofb').style.display='';$('ook').style.display='none';dlg.showModal();try{ym(114879700,'reachGoal','form_open')}catch(_){}
 }
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#order"]');if(!a)return;e.preventDefault();openOrder(a.dataset.svc,a.dataset.msg)});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
@@ -442,7 +444,7 @@ f.addEventListener('submit',e=>{e.preventDefault();
   const fields={'Имя':name,'Телефон':phone,'Почта':d.get('email')||'—','Что нужно':d.get('svc'),'Комментарий':d.get('msg')||'—'};
   const send=()=>fetch('https://formsubmit.co/ajax/'+FS_EMAIL,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Новая заявка BLINK — '+name,_template:'table',...fields})});
   let done=false;
-  const fin=()=>{if(done)return;done=true;$('ofb').style.display='none';$('ook').style.display='block';f.reset();sb.disabled=false;bt.textContent='Отправить заявку'};
+  const fin=()=>{if(done)return;done=true;try{ym(114879700,'reachGoal','lead')}catch(_){}$('ofb').style.display='none';$('ook').style.display='block';f.reset();sb.disabled=false;bt.textContent='Отправить заявку'};
   setTimeout(fin,3500);
   send().then(r=>{if(r.ok)fin();else return send().then(fin)}).catch(()=>{if(done)return;done=true;sb.disabled=false;bt.textContent='Отправить заявку';alert('Нет соединения с интернетом. Попробуйте ещё раз.')});
 });
