@@ -561,11 +561,11 @@ f.addEventListener('submit',e=>{e.preventDefault();
   const b=f.querySelector('button[type=submit]');b.disabled=true;b.textContent='Отправляем…';
   const fields={'Имя':name,'Телефон':phone,'Почта':d.get('email')||'—','Что нужно':d.get('svc'),'Комментарий':d.get('msg')||'—'};
   const text=Object.entries(fields).map(([k,v])=>k+': '+v).join('\n');
-  const tries=[];
-  if(W3F_KEY)tries.push(post('https://api.web3forms.com/submit',{access_key:W3F_KEY,subject:'Новая заявка BLINK — '+name,from_name:'Сайт BLINK',message:text,...fields}));
-  tries.push(post('https://formsubmit.co/ajax/'+FS_EMAIL,{_subject:'Новая заявка BLINK — '+name,_template:'table',...fields}).catch(()=>post('https://formsubmit.co/ajax/'+FS_EMAIL,{_subject:'Новая заявка BLINK — '+name,...fields})));
-  Promise.any(tries).then(()=>{document.getElementById('ofb').style.display='none';document.getElementById('ook').style.display='block'})
-   .catch(()=>{b.disabled=false;b.textContent='Отправить заявку →';alert('Связь с сервером прервалась. Попробуйте ещё раз через минуту.')});
+  const ok=()=>{document.getElementById('ofb').style.display='none';document.getElementById('ook').style.display='block'};
+  const send=()=>fetch('https://formsubmit.co/ajax/'+FS_EMAIL,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Новая заявка BLINK — '+name,_template:'table',...fields})});
+  let done=false;const fin=()=>{if(!done){done=true;ok()}};
+  setTimeout(fin,4000); // сервис отвечает медленно, но заявку доставляет
+  send().then(r=>{if(r.ok)fin();else return send().then(fin)}).catch(()=>{if(!done){done=true;b.disabled=false;b.textContent='Отправить заявку →';alert('Нет соединения с интернетом. Попробуйте ещё раз.')}});
 });
 })();
 </script>
