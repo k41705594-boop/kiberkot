@@ -21,7 +21,7 @@
 <style>
 :root{
   --ink:#0e0d0c;--ink2:#191714;--paper:#f4efe7;--card:#fbf8f3;--grey:#7d756b;--line:rgba(14,13,12,.13);--lined:rgba(255,255,255,.12);
-  --red:#ff3b24;--org:#ff8a3d;--grad:linear-gradient(115deg,#ff3b24 0%,#ff6a2c 50%,#ffae5c 100%);
+  --red:#ff3b24;--org:#ff8a3d;--grad:linear-gradient(115deg,#e8361f 0%,#f0532e 100%);
   --serif:"Oranienbaum","Bodoni 72",Didot,Georgia,serif;--sans:"Inter Tight","Helvetica Neue",Arial,sans-serif;
   --wrap:1240px;--r:22px;
 }
@@ -35,15 +35,15 @@ section{padding:130px 0;position:relative}
 .eyebrow::before{content:"✳";color:var(--red);font-size:15px;letter-spacing:0}
 h1,h2,h3,.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.015em}
 h2.t{font-size:clamp(46px,7vw,104px);line-height:.92;margin-top:18px;text-wrap:balance}
-h2.t em,h1 em,.gt{font-style:italic;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+h2.t em,h1 em,.gt{font-style:italic;color:var(--red);padding-right:.04em}
 .head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:64px;flex-wrap:wrap}
 .head p{max-width:400px;color:var(--grey)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:60px;padding:0 30px;border-radius:999px;font:500 16px/1 var(--sans);white-space:nowrap;cursor:pointer;border:1px solid transparent;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background .3s,color .3s}
 .btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.98)}
 .btn .ar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2);transition:transform .3s}
 .btn:hover .ar{transform:rotate(-45deg)}
-.btn.hot{background:var(--grad);color:#fff;box-shadow:0 14px 40px -12px rgba(255,59,36,.7)}
-.btn.hot:hover{box-shadow:0 20px 50px -12px rgba(255,59,36,.85)}
+.btn.hot{background:var(--red);color:#fff}
+.btn.hot:hover{background:#e62e18}
 .btn.ghost{border-color:var(--lined);color:#fff}.btn.ghost:hover{border-color:#fff}
 .btn.dark{background:var(--ink);color:#fff}.btn.dark .ar{background:rgba(255,255,255,.12)}
 .btn.line{border-color:var(--line)}.btn.line:hover{border-color:var(--ink)}
@@ -57,8 +57,8 @@ h2.t em,h1 em,.gt{font-style:italic;background:var(--grad);-webkit-background-cl
 
 .hero{background:var(--ink);color:#fff;padding:150px 0 0;overflow:hidden;border-radius:0 0 40px 40px}
 .glow{position:absolute;border-radius:50%;filter:blur(110px);pointer-events:none}
-.g1{width:620px;height:620px;background:#ff3b24;opacity:.42;top:-260px;right:-120px;animation:drift 16s ease-in-out infinite}
-.g2{width:460px;height:460px;background:#ff9a4a;opacity:.22;top:40%;left:-200px;animation:drift 19s ease-in-out infinite reverse}
+.g1{width:620px;height:620px;background:#ff3b24;opacity:.2;top:-260px;right:-120px;animation:drift 16s ease-in-out infinite}
+.g2{width:460px;height:460px;background:#ff9a4a;opacity:.08;top:40%;left:-200px;animation:drift 19s ease-in-out infinite reverse}
 @keyframes drift{50%{transform:translate(-60px,50px) scale(1.1)}}
 .grain{position:absolute;inset:0;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hero .grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
@@ -79,7 +79,7 @@ h1 .ast{display:inline-block;color:var(--red);font-style:normal;animation:spin 1
 .f2{top:170px;right:0;transform:rotateY(-12deg) rotateX(4deg) rotate(3deg);z-index:2}
 .f3{bottom:-10px;left:12%;width:60%;transform:rotateX(10deg) rotate(-1deg);z-index:3}
 .stage:hover .f1{transform:rotateY(6deg) rotate(-2deg) translateY(-8px)}.stage:hover .f2{transform:rotateY(-5deg) rotate(2deg) translateY(-8px)}
-.badge{position:absolute;z-index:4;right:4%;top:30px;width:132px;height:132px;border-radius:50%;background:var(--grad);display:grid;place-items:center;text-align:center;font-size:13px;font-weight:600;line-height:1.2;color:#fff;box-shadow:0 20px 50px -14px rgba(255,59,36,.8);animation:bob 6s ease-in-out infinite}
+.badge{position:absolute;z-index:4;right:4%;top:30px;width:132px;height:132px;border-radius:50%;background:var(--grad);display:grid;place-items:center;text-align:center;font-size:13px;font-weight:600;line-height:1.2;color:#fff;box-shadow:0 16px 40px -18px rgba(0,0,0,.6);animation:bob 6s ease-in-out infinite}
 .badge b{display:block;font:400 34px/1 var(--serif)}@keyframes bob{50%{transform:translateY(-12px) rotate(6deg)}}
 .stats{position:relative;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--lined);margin-top:70px}
 .stats div{padding:34px 24px 44px;border-right:1px solid var(--lined)}.stats div:last-child{border-right:0}
@@ -104,7 +104,7 @@ h1 .ast{display:inline-block;color:var(--red);font-style:normal;animation:spin 1
 .w1{grid-column:span 7;min-height:470px}.w2{grid-column:span 5;min-height:470px}.w3,.w4,.w5{grid-column:span 4}.w6{grid-column:span 12;min-height:300px}
 
 .rev{margin-top:18px;display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(28px,5vw,56px)}
-.rev .q{font:400 160px/.6 var(--serif);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rev .q{font:400 160px/.6 var(--serif);color:var(--red)}
 .rev p{font:400 clamp(26px,3vw,40px)/1.15 var(--serif)}
 .rev .who{margin-top:18px;font-size:15px;color:var(--grey)}.rev .who b{color:var(--ink);font-weight:600}.rev .st{color:var(--org);letter-spacing:3px;margin-right:10px}
 
@@ -120,7 +120,7 @@ h1 .ast{display:inline-block;color:var(--red);font-style:normal;animation:spin 1
 .pc li{display:flex;gap:10px}.pc li::before{content:"✳";color:var(--red)}
 .pc .btn{margin-top:auto;width:100%}
 .pc.feat{background:var(--ink);color:#fff;border-color:var(--ink)}
-.pc.feat::before{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:#ff3b24;filter:blur(90px);opacity:.38;top:-170px;right:-120px}
+.pc.feat::before{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:#ff3b24;filter:blur(90px);opacity:.16;top:-170px;right:-120px}
 .pc.feat>*{position:relative}.pc.feat .d,.pc.feat .tm,.pc.feat .pr small,.pc.feat .k{color:rgba(255,255,255,.6)}
 .pc.feat ul{border-color:var(--lined)}.pc .tag{position:absolute!important;top:30px;right:30px;font-size:12px;font-weight:600;background:var(--grad);padding:7px 13px;border-radius:99px;color:#fff}
 .extra{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:24px 24px 24px 32px;border:1px dashed rgba(14,13,12,.25);border-radius:var(--r);color:var(--grey)}
@@ -149,17 +149,17 @@ h1 .ast{display:inline-block;color:var(--red);font-style:normal;animation:spin 1
 .opt:hover{border-color:var(--ink)}.opt[aria-checked=true],.opt[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .opt.inc{opacity:.45;cursor:default}.opt.inc::after{content:" · включено"}
 .cres{background:var(--ink);color:#fff;border-radius:var(--r);padding:clamp(26px,4vw,44px);display:flex;flex-direction:column;position:relative;overflow:hidden}
-.cres::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:var(--red);filter:blur(90px);opacity:.35;bottom:-140px;right:-100px}
+.cres::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:var(--red);filter:blur(90px);opacity:.15;bottom:-140px;right:-100px}
 .cres>*{position:relative}.cres small{color:rgba(255,255,255,.55);font-size:14px}
 .cres .sum{font:400 clamp(64px,7vw,96px)/1 var(--serif);margin:12px 0 6px}.cres .sum span+span{font-size:.5em}
 .cres .btn{margin-top:auto;width:100%}.cres .nt{font-size:13px;color:rgba(255,255,255,.5);margin:14px 0 30px}
 
-.gua{background:var(--grad);color:#fff;border-radius:40px;padding:clamp(36px,7vw,90px);position:relative;overflow:hidden}
-.gua::after{content:"✳";position:absolute;right:-40px;bottom:-160px;font:400 520px/1 var(--serif);opacity:.13;animation:spin 40s linear infinite;pointer-events:none}
+.gua{background:var(--ink);color:#fff;border-radius:40px;padding:clamp(36px,7vw,90px);position:relative;overflow:hidden}
+.gua::after{content:"✳";position:absolute;right:-40px;bottom:-160px;font:400 520px/1 var(--serif);color:var(--red);opacity:.1;animation:spin 40s linear infinite;pointer-events:none}
 .gua h2{font-size:clamp(46px,7vw,100px);line-height:.92;max-width:900px;position:relative;z-index:1}
 .gua .gg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:50px;position:relative;z-index:1}
-.gua .gi{background:rgba(14,13,12,.16);border-radius:20px;padding:24px;font-size:15px;color:rgba(255,255,255,.9)}
-.gua .gi b{display:block;font:400 32px/1 var(--serif);color:#fff;margin-bottom:10px}
+.gua .gi{background:rgba(255,255,255,.05);border:1px solid var(--lined);border-radius:20px;padding:24px;font-size:15px;color:rgba(255,255,255,.9)}
+.gua .gi b{display:block;font:400 32px/1 var(--serif);color:var(--org);margin-bottom:10px}
 
 .faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
 details{border-top:1px solid var(--line);padding:26px 0}details:last-child{border-bottom:1px solid var(--line)}
@@ -229,7 +229,7 @@ dialog.ord::backdrop{background:rgba(14,13,12,.62);backdrop-filter:blur(8px)}
 
 <header class="nav"><div class="wrap"><div class="bar">
   <a class="logo" href="#top">BLINK<sup>®</sup></a>
-  <nav class="links"><a href="#works">Работы</a><a href="#prices">Цены</a><a href="#process">Процесс</a><a href="#calc">Калькулятор</a><a href="#faq">Вопросы</a></nav>
+  <nav class="links"><a href="#process">Процесс</a><a href="#prices">Цены</a><a href="#works">Работы</a><a href="#calc">Калькулятор</a><a href="#faq">Вопросы</a></nav>
   <a class="btn hot" href="#order">Оставить заявку</a>
 </div></div></header>
 
@@ -265,45 +265,9 @@ dialog.ord::backdrop{background:rgba(14,13,12,.62);backdrop-filter:blur(8px)}
   <span>Барбершопы</span><i>✳</i><span>Кондитерские</span><i>✳</i><span>Студии массажа</span><i>✳</i><span>Ателье</span><i>✳</i><span>Маникюр и брови</span><i>✳</i><span>Косметология</span><i>✳</i><span>Цветы</span><i>✳</i><span>Ремонт обуви</span><i>✳</i>
 </div></div>
 
-<section id="works">
-  <div class="wrap">
-    <div class="head rv"><div><span class="eyebrow">Избранные работы</span><h2 class="t">Живые сайты <em>наших</em> клиентов</h2></div><p>Каждый проект — с нуля, под нишу и характер бизнеса. Откройте любой с телефона.</p></div>
-    <div class="works">
-      <a class="wk w1 rv" href="https://xn--80aauh.site/" target="_blank" rel="noopener"><img src="img/aiza-atelier.jpg" alt="Сайт ателье «Айза»" loading="lazy"><div class="cap"><div><b>Айза</b><small>Ателье · Москва</small></div><span class="go">→</span></div></a>
-      <a class="wk w2 rv" href="https://k41705594-boop.github.io/tikho-massage/" target="_blank" rel="noopener"><img src="img/tikho-massage.jpg" alt="Сайт студии массажа ТИХО" loading="lazy"><div class="cap"><div><b>ТИХО</b><small>Студия массажа</small></div><span class="go">→</span></div></a>
-      <a class="wk w3 rv" href="https://k41705594-boop.github.io/pudra-cakes/" target="_blank" rel="noopener"><img src="img/pudra-cakes.jpg" alt="Сайт кондитерской ПУДРА" loading="lazy"><div class="cap"><div><b>ПУДРА</b><small>Кондитерская</small></div><span class="go">→</span></div></a>
-      <a class="wk w4 rv" href="https://k41705594-boop.github.io/podkabluchnik/" target="_blank" rel="noopener"><img src="img/podkabluchnik.jpg" alt="Сайт мастерской Подкаблучник" loading="lazy"><div class="cap"><div><b>Подкаблучник</b><small>Ремонт обуви</small></div><span class="go">→</span></div></a>
-      <a class="wk w5 rv" href="https://k41705594-boop.github.io/mira-beauty/" target="_blank" rel="noopener"><img src="img/mira-beauty.jpg" alt="Сайт студии красоты MIRA" loading="lazy"><div class="cap"><div><b>MIRA</b><small>Студия красоты</small></div><span class="go">→</span></div></a>
-      <a class="wk w6 rv" href="https://k41705594-boop.github.io/masterskaya-chuykova/" target="_blank" rel="noopener"><img src="img/masterskaya-chuykova.jpg" alt="Сайт мастерской на Чуйкова" loading="lazy"><div class="cap"><div><b>Мастерская на Чуйкова</b><small>Ателье, обувь, ключи</small></div><span class="go">→</span></div></a>
-    </div>
-    <div class="rev rv">
-      <div class="q">“</div>
-      <div><p>Большое спасибо Кириллу и студии BLINK за шикарную работу! Очень быстро, качественно и профессионально</p>
-      <div class="who"><span class="st">★★★★★</span><b>Руслан</b> · мастерская «Подкаблучник»</div></div>
-    </div>
-  </div>
-</section>
 
-<section id="prices" style="padding-top:0">
-  <div class="wrap">
-    <div class="head rv"><div><span class="eyebrow">Форматы и цены</span><h2 class="t">Честная цена, <em>без</em> подписок</h2></div><p>Фиксируем стоимость до старта. Никаких ежемесячных платежей за конструктор — сайт и домен принадлежат вам.</p></div>
-    <div class="prices">
-      <div class="pc rv"><span class="k">Быстрый старт</span><h3>Лендинг</h3><p class="d">Одна сильная страница под услугу или акцию.</p>
-        <div class="pr"><small>от</small>8 000 ₽</div><span class="tm">2–3 дня</span>
-        <ul><li>Дизайн под ваш бренд</li><li>Услуги, цены, контакты</li><li>Форма заявки</li><li>SEO для Яндекса и Google</li></ul>
-        <a class="btn line" href="#order" data-svc="Лендинг">Оставить заявку</a></div>
-      <div class="pc feat rv"><span class="tag">Выбирают чаще всего</span><span class="k">Для бизнеса</span><h3>Сайт с записью</h3><p class="d">Полноценный сайт, который сам приводит и записывает клиентов.</p>
-        <div class="pr"><small>от</small>10 000 ₽</div><span class="tm">3–5 дней</span>
-        <ul><li>Несколько разделов</li><li>Онлайн-запись 24/7</li><li>Отзывы и портфолио</li><li>SEO и карточка в поиске</li></ul>
-        <a class="btn hot" href="#order" data-svc="Сайт с записью">Оставить заявку <span class="ar">→</span></a></div>
-      <div class="pc rv"><span class="k">Продажи онлайн</span><h3>Каталог</h3><p class="d">Товары, корзина и оплата — для кондитерских, цветов, магазинов.</p>
-        <div class="pr"><small>от</small>15 000 ₽</div><span class="tm">5–7 дней</span>
-        <ul><li>Каталог с фото и ценами</li><li>Корзина и оформление заказа</li><li>Оплата картой и СБП</li><li>Панель для управления товарами</li></ul>
-        <a class="btn line" href="#order" data-svc="Каталог / магазин">Оставить заявку</a></div>
-    </div>
-    <div class="extra rv"><span><b>Нужно что-то особенное?</b> Telegram-бот для записи, сайт-визитка, редизайн — посчитаем индивидуально.</span><a class="btn dark" href="#order" data-svc="Другое">Обсудить задачу <span class="ar">→</span></a></div>
-  </div>
-</section>
+
+
 
 <section style="padding-top:0">
   <div class="wrap">
@@ -330,7 +294,28 @@ dialog.ord::backdrop{background:rgba(14,13,12,.62);backdrop-filter:blur(8px)}
   </div>
 </section>
 
-<section id="calc">
+<section id="prices" >
+  <div class="wrap">
+    <div class="head rv"><div><span class="eyebrow">Форматы и цены</span><h2 class="t">Честная цена, <em>без</em> подписок</h2></div><p>Фиксируем стоимость до старта. Никаких ежемесячных платежей за конструктор — сайт и домен принадлежат вам.</p></div>
+    <div class="prices">
+      <div class="pc rv"><span class="k">Быстрый старт</span><h3>Лендинг</h3><p class="d">Одна сильная страница под услугу или акцию.</p>
+        <div class="pr"><small>от</small>8 000 ₽</div><span class="tm">2–3 дня</span>
+        <ul><li>Дизайн под ваш бренд</li><li>Услуги, цены, контакты</li><li>Форма заявки</li><li>SEO для Яндекса и Google</li></ul>
+        <a class="btn line" href="#order" data-svc="Лендинг">Оставить заявку</a></div>
+      <div class="pc feat rv"><span class="tag">Выбирают чаще всего</span><span class="k">Для бизнеса</span><h3>Сайт с записью</h3><p class="d">Полноценный сайт, который сам приводит и записывает клиентов.</p>
+        <div class="pr"><small>от</small>10 000 ₽</div><span class="tm">3–5 дней</span>
+        <ul><li>Несколько разделов</li><li>Онлайн-запись 24/7</li><li>Отзывы и портфолио</li><li>SEO и карточка в поиске</li></ul>
+        <a class="btn hot" href="#order" data-svc="Сайт с записью">Оставить заявку <span class="ar">→</span></a></div>
+      <div class="pc rv"><span class="k">Продажи онлайн</span><h3>Каталог</h3><p class="d">Товары, корзина и оплата — для кондитерских, цветов, магазинов.</p>
+        <div class="pr"><small>от</small>15 000 ₽</div><span class="tm">5–7 дней</span>
+        <ul><li>Каталог с фото и ценами</li><li>Корзина и оформление заказа</li><li>Оплата картой и СБП</li><li>Панель для управления товарами</li></ul>
+        <a class="btn line" href="#order" data-svc="Каталог / магазин">Оставить заявку</a></div>
+    </div>
+    <div class="extra rv"><span><b>Нужно что-то особенное?</b> Telegram-бот для записи, сайт-визитка, редизайн — посчитаем индивидуально.</span><a class="btn dark" href="#order" data-svc="Другое">Обсудить задачу <span class="ar">→</span></a></div>
+  </div>
+</section>
+
+<section id="calc" style="padding-top:0">
   <div class="wrap">
     <div class="head rv"><div><span class="eyebrow">Калькулятор</span><h2 class="t">Посчитайте <em>свой</em> сайт</h2></div><p>Предварительная стоимость за 10 секунд. Точную цену зафиксируем после брифа.</p></div>
     <div class="calc">
@@ -349,7 +334,7 @@ dialog.ord::backdrop{background:rgba(14,13,12,.62);backdrop-filter:blur(8px)}
 <section style="padding-top:0">
   <div class="wrap">
     <div class="gua rv">
-      <span class="eyebrow" style="color:rgba(255,255,255,.85)">Гарантии</span>
+      <span class="eyebrow" style="color:rgba(255,255,255,.55)">Гарантии</span>
       <h2 style="margin-top:18px">Пожизненная гарантия на каждый сайт</h2>
       <div class="gg">
         <div class="gi"><b>Навсегда</b>Сломается по нашей вине — исправим бесплатно в любой момент.</div>
@@ -375,8 +360,27 @@ dialog.ord::backdrop{background:rgba(14,13,12,.62);backdrop-filter:blur(8px)}
   </div>
 </section>
 
+<section id="works" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv"><div><span class="eyebrow">Избранные работы</span><h2 class="t">Живые сайты <em>наших</em> клиентов</h2></div><p>Каждый проект — с нуля, под нишу и характер бизнеса. Откройте любой с телефона.</p></div>
+    <div class="works">
+      <a class="wk w1 rv" href="https://xn--80aauh.site/" target="_blank" rel="noopener"><img src="img/aiza-atelier.jpg" alt="Сайт ателье «Айза»" loading="lazy"><div class="cap"><div><b>Айза</b><small>Ателье · Москва</small></div><span class="go">→</span></div></a>
+      <a class="wk w2 rv" href="https://k41705594-boop.github.io/tikho-massage/" target="_blank" rel="noopener"><img src="img/tikho-massage.jpg" alt="Сайт студии массажа ТИХО" loading="lazy"><div class="cap"><div><b>ТИХО</b><small>Студия массажа</small></div><span class="go">→</span></div></a>
+      <a class="wk w3 rv" href="https://k41705594-boop.github.io/pudra-cakes/" target="_blank" rel="noopener"><img src="img/pudra-cakes.jpg" alt="Сайт кондитерской ПУДРА" loading="lazy"><div class="cap"><div><b>ПУДРА</b><small>Кондитерская</small></div><span class="go">→</span></div></a>
+      <a class="wk w4 rv" href="https://k41705594-boop.github.io/podkabluchnik/" target="_blank" rel="noopener"><img src="img/podkabluchnik.jpg" alt="Сайт мастерской Подкаблучник" loading="lazy"><div class="cap"><div><b>Подкаблучник</b><small>Ремонт обуви</small></div><span class="go">→</span></div></a>
+      <a class="wk w5 rv" href="https://k41705594-boop.github.io/mira-beauty/" target="_blank" rel="noopener"><img src="img/mira-beauty.jpg" alt="Сайт студии красоты MIRA" loading="lazy"><div class="cap"><div><b>MIRA</b><small>Студия красоты</small></div><span class="go">→</span></div></a>
+      <a class="wk w6 rv" href="https://k41705594-boop.github.io/masterskaya-chuykova/" target="_blank" rel="noopener"><img src="img/masterskaya-chuykova.jpg" alt="Сайт мастерской на Чуйкова" loading="lazy"><div class="cap"><div><b>Мастерская на Чуйкова</b><small>Ателье, обувь, ключи</small></div><span class="go">→</span></div></a>
+    </div>
+    <div class="rev rv">
+      <div class="q">“</div>
+      <div><p>Большое спасибо Кириллу и студии BLINK за шикарную работу! Очень быстро, качественно и профессионально</p>
+      <div class="who"><span class="st">★★★★★</span><b>Руслан</b> · мастерская «Подкаблучник»</div></div>
+    </div>
+  </div>
+</section>
+
 <footer class="final" id="contacts">
-  <div class="glow" style="width:620px;height:620px;background:#ff3b24;opacity:.3;bottom:-320px;left:20%"></div><div class="grain"></div>
+  <div class="glow" style="width:620px;height:620px;background:#ff3b24;opacity:.14;bottom:-320px;left:20%"></div><div class="grain"></div>
   <div class="wrap">
     <div class="row">
       <h2>Обсудим<br><span class="gt">ваш проект?</span></h2>
