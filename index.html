@@ -240,6 +240,68 @@ canvas.bin{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
 .rv2 .st2{color:var(--org);letter-spacing:3px;font-size:15px}.rv2 p{font:400 clamp(24px,2.4vw,32px)/1.2 var(--serif);margin:14px 0 18px}
 .rv2 span{font-size:15px;color:var(--grey)}.rv2 b{color:var(--ink);font-weight:600}
 @media(max-width:680px){.revs{grid-template-columns:1fr}}
+/* v2: воздух и читаемость */
+:root{--grey:#655d54}
+body{font-size:18px;line-height:1.65}
+section{padding:150px 0}
+h1{line-height:.94}
+h2.t{line-height:1;max-width:14ch}
+.head{margin-bottom:76px;gap:28px 60px}.head p{max-width:440px;font-size:18px;line-height:1.6}
+.hero .sub{line-height:1.6;color:rgba(255,255,255,.78);max-width:540px}
+.why,.prices,.calc,.works{gap:22px}
+.wy{padding:40px;gap:36px}.wy p,.sp p,.pc .d,.gua .gi{font-size:16.5px;line-height:1.6}
+.wy h3{font-size:21px;margin-bottom:10px}
+.sp p{color:rgba(255,255,255,.72)}.sp h3{margin-bottom:16px}
+.pc{padding:42px}.pc .pr{white-space:nowrap;font-size:clamp(46px,4.6vw,64px)}.pc ul{gap:15px;font-size:16px}.pc .d{min-height:54px}
+.pc.feat .d,.pc.feat .tm,.pc.feat .pr small,.pc.feat .k{color:rgba(255,255,255,.72)}
+.gua .gi{padding:28px}.gua .gg{gap:18px;margin-top:60px}
+details{padding:30px 0}details p{font-size:17px;line-height:1.7;margin-top:16px}
+.stats span{color:rgba(255,255,255,.7);font-size:14px;line-height:1.5}
+.final p{color:rgba(255,255,255,.75);font-size:18px}
+.legal{color:rgba(255,255,255,.62)}
+.extra{padding:28px 28px 28px 36px;line-height:1.6}
+/* оффер */
+.offer{margin-top:30px;display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 18px;border:1px solid rgba(255,59,36,.45);border-radius:14px;background:rgba(255,59,36,.08);font:400 13.5px/1.5 "JetBrains Mono",monospace;color:rgba(255,255,255,.86)}
+.offer b{color:#ff8a3d;font-weight:500}
+.offer .dl{padding:3px 9px;border-radius:7px;background:var(--red);color:#fff;white-space:nowrap}
+/* сравнение */
+.cmp{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
+.cmp .r{display:grid;grid-template-columns:1.1fr 1fr 1fr;border-top:1px solid var(--line)}.cmp .r:first-child{border-top:0}
+.cmp .r>*{padding:22px 28px}.cmp .r>*+*{border-left:1px solid var(--line)}
+.cmp .h{font:500 12px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+.cmp .us{background:var(--ink);color:#fff}.cmp .h.us{color:#ff8a3d}
+.cmp .v{font:400 28px/1.1 var(--serif)}
+.src{font-size:13px;color:var(--grey);margin-top:14px;line-height:1.5}
+/* квиз-тизер */
+.qt{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
+.qt .a{background:var(--ink);color:#fff;border-radius:var(--r);padding:clamp(30px,5vw,56px);position:relative;overflow:hidden}
+.qt .a::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,#ff3b24,transparent);opacity:.18;bottom:-200px;right:-120px}
+.qt .a>*{position:relative}.qt .a h3{font-size:clamp(40px,4.6vw,64px);line-height:1;margin:16px 0 18px}
+.qt .a p{color:rgba(255,255,255,.75);max-width:440px;margin-bottom:34px}
+.qt ol{list-style:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(26px,4vw,44px);display:grid;gap:0;counter-reset:q;font-size:17px}
+.qt li{counter-increment:q;display:flex;gap:18px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line)}.qt li:first-child{border-top:0;padding-top:0}.qt li:last-child{padding-bottom:0}
+.qt li::before{content:"0" counter(q);font:500 13px "JetBrains Mono",monospace;color:var(--red)}
+.qt li small{display:block;color:var(--grey);font-size:14px}
+/* квиз */
+.qh{display:flex;align-items:center;gap:14px;margin-bottom:26px;padding-right:56px;font:500 12px "JetBrains Mono",monospace;color:var(--grey);letter-spacing:.06em}
+.qbar{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}.qbar i{display:block;height:100%;width:20%;background:var(--red);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.qs{display:none}.qs.on{display:block;animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+.qs h3{font-size:clamp(34px,5vw,46px)!important;line-height:1!important}
+.qo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.qo button{text-align:left;padding:17px 18px;border:1px solid var(--line);border-radius:16px;background:#fff;font-size:16px;line-height:1.35;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.qo button:hover{border-color:var(--ink)}.qo button.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+.qo button small{display:block;color:var(--grey);font-size:13px;margin-top:4px}.qo button.sel small{color:rgba(255,255,255,.6)}
+.qback{background:none;border:0;color:var(--grey);font-size:14px;margin-top:20px;cursor:pointer;padding:6px 0}
+.qres{background:var(--ink);color:#fff;border-radius:18px;padding:22px 24px;margin:6px 0 20px;position:relative;overflow:hidden}
+.qres .p{font:400 48px/1 var(--serif)}.qres small{color:rgba(255,255,255,.7);font-size:14px;display:block;margin-top:6px}
+.qres .g{margin-top:14px;padding-top:14px;border-top:1px solid var(--lined);font:400 13px/1.5 "JetBrains Mono",monospace;color:#ff8a3d}
+@media(max-width:1020px){.qt{grid-template-columns:1fr}}
+@media(max-width:680px){
+ section{padding:100px 0}body{font-size:17px}.head{margin-bottom:44px}.head p{font-size:17px}
+ .wy{padding:30px}.pc{padding:30px}.qo{grid-template-columns:1fr}
+ .cmp .r{grid-template-columns:1fr 1fr}.cmp .r>:first-child{grid-column:1/-1;border-bottom:1px solid var(--line);padding:16px 20px 12px}.cmp .r>:nth-child(2){border-left:0}.cmp .r>*{padding:16px 20px}.cmp .v{font-size:24px}
+ .offer{font-size:12.5px}.hero .cta .btn{width:100%;padding:0 18px;font-size:15px}
+}
 </style>
 <script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r)return}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114879700,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
 <noscript><div><img src="https://mc.yandex.ru/watch/114879700" style="position:absolute;left:-9999px" alt=""></div></noscript>
@@ -248,8 +310,8 @@ canvas.bin{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
 
 <header class="nav"><div class="wrap"><div class="bar">
   <a class="logo" href="#top">BLINK<sup>®</sup></a>
-  <nav class="links"><a href="#process">Процесс</a><a href="#prices">Цены</a><a href="#works">Работы</a><a href="#calc">Калькулятор</a><a href="#faq">Вопросы</a></nav>
-  <a class="btn hot" href="#order">Оставить заявку</a>
+  <nav class="links"><a href="#process">Процесс</a><a href="#prices">Цены</a><a href="#calc">Расчёт</a><a href="#faq">Вопросы</a><a href="#works">Работы</a></nav>
+  <a class="btn hot" href="#quiz">Рассчитать стоимость</a>
 </div></div></header>
 
 <section class="hero">
@@ -260,9 +322,10 @@ canvas.bin{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
       <h1>Сайты, которые <em>продают</em> <span style="white-space:nowrap">за&nbsp;вас<span class="ast">✳</span></span></h1>
       <p class="sub">Проектируем и запускаем сайты для салонов, барбершопов, кондитерских, ателье и мастеров. Дизайн под вашу нишу, онлайн-запись, SEO — и оплата только после готовности.</p>
       <div class="cta">
-        <a class="btn hot" href="#order">Обсудить проект <span class="ar">→</span></a>
+        <a class="btn hot" href="#quiz">Рассчитать стоимость за 1 минуту <span class="ar">→</span></a>
         <a class="btn ghost" href="#works">Смотреть работы</a>
       </div>
+      <div class="offer"><span>Заявка до <b class="js-dl">31 декабря</b>: тексты и отзывы с Карт <b>в подарок</b></span><span class="dl js-left">−2 500 ₽</span></div>
       <div class="term" id="term">&gt; blink build --site=ваш-бизнес</div>
     </div>
     <div class="stage" aria-hidden="true">
@@ -331,22 +394,24 @@ canvas.bin{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
         <ul><li>Каталог с фото и ценами</li><li>Корзина и оформление заказа</li><li>Оплата картой и СБП</li><li>Панель для управления товарами</li></ul>
         <a class="btn line" href="#order" data-svc="Каталог / магазин">Оставить заявку</a></div>
     </div>
+    <div class="cmp rv" style="margin-top:22px">
+      <div class="r"><span class="h"></span><span class="h us">BLINK</span><span class="h">Типичное агентство</span></div>
+      <div class="r"><span>Лендинг</span><span class="us v">от 8 000 ₽</span><span class="v">от 55 000–100 000 ₽</span></div>
+      <div class="r"><span>Срок запуска лендинга</span><span class="us v">2–3 дня</span><span class="v">1–2 месяца</span></div>
+    </div>
+    <p class="src rv">Цены и сроки агентств — по открытым прайсам в рейтингах Sostav и vc.ru, 2026.</p>
     <div class="extra rv"><span><b>Нужно что-то особенное?</b> Telegram-бот для записи, сайт-визитка, редизайн — посчитаем индивидуально.</span><a class="btn dark" href="#order" data-svc="Другое">Обсудить задачу <span class="ar">→</span></a></div>
   </div>
 </section>
 
 <section id="calc" style="padding-top:0">
   <div class="wrap">
-    <div class="head rv"><div><span class="eyebrow">Калькулятор</span><h2 class="t">Посчитайте <em>свой</em> сайт</h2></div><p>Предварительная стоимость за 10 секунд. Точную цену зафиксируем после брифа.</p></div>
-    <div class="calc">
-      <div class="cbox rv">
-        <h4>Формат</h4>
-        <div class="opts" id="cType"><button class="opt" data-v="land" role="radio">Лендинг</button><button class="opt" data-v="site" role="radio">Сайт с записью</button><button class="opt" data-v="shop" role="radio">Каталог</button></div>
-        <h4>Дополнительно</h4>
-        <div class="opts" id="cAdd"><button class="opt" data-v="book">Онлайн-запись</button><button class="opt" data-v="pay">Онлайн-оплата</button><button class="opt" data-v="reviews">Отзывы с Карт</button><button class="opt" data-v="bot">Telegram-бот</button><button class="opt" data-v="texts">Тексты под ключ</button></div>
-      </div>
-      <div class="cres rv"><small>Предварительно</small><div class="sum"><span id="cSum">10 000</span> <span>₽</span></div><small id="cTerm">Срок ≈ 3–5 дней</small><p class="nt">Без предоплаты. Платите после готовности.</p>
-        <a class="btn hot" href="#order" id="cGo">Получить точный расчёт <span class="ar">→</span></a></div>
+    <div class="qt">
+      <div class="a rv"><span class="eyebrow" style="color:rgba(255,255,255,.6)">Расчёт за 1 минуту</span>
+        <h3>Узнайте цену <span class="gt">своего</span> сайта</h3>
+        <p>4 коротких вопроса — и вы увидите стоимость и срок. Без звонков и регистрации. При заявке до <span class="js-dl">31 декабря</span> — тексты и отзывы с Карт в подарок.</p>
+        <a class="btn hot" href="#quiz">Начать расчёт <span class="ar">→</span></a></div>
+      <ol class="rv"><li><div>Ваша ниша<small>салон, барбершоп, кондитерская…</small></div></li><li><div>Что нужно<small>лендинг, запись, каталог</small></div></li><li><div>Что есть сейчас<small>сайт, соцсети или ничего</small></div></li><li><div>Когда запускаемся<small>и сразу — цена и срок</small></div></li></ol>
     </div>
   </div>
 </section>
@@ -404,7 +469,7 @@ canvas.bin{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
   <div class="wrap">
     <div class="row">
       <h2>Обсудим<br><span class="gt">ваш проект?</span></h2>
-      <div><p>Оставьте заявку — перезвоним в течение 15 минут в рабочее время и расскажем, каким может быть ваш сайт.</p><a class="btn hot" href="#order" style="height:68px;padding:0 36px;font-size:17px">Оставить заявку <span class="ar">→</span></a></div>
+      <div><p>Оставьте заявку — перезвоним в течение 15 минут в рабочее время и расскажем, каким может быть ваш сайт.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn hot" href="#quiz" style="height:68px;padding:0 36px;font-size:17px">Рассчитать стоимость <span class="ar">→</span></a><a class="btn ghost" href="#order" style="height:68px">Оставить заявку</a></div></div>
     </div>
     <div class="niches">
       <a href="sayt-dlya-barbershopa/">Сайт для барбершопа</a><a href="sayt-dlya-konditerskoy/">Сайт для кондитерской</a><a href="sayt-dlya-massazhista/">Сайт для массажиста</a><a href="sayt-dlya-manikyura/">Сайт для маникюра</a><a href="sayt-dlya-salona-krasoty/">Сайт для салона красоты</a><a href="sayt-dlya-remonta-obuvi/">Сайт для ремонта обуви</a><a href="sayt-dlya-avtoservisa/">Сайт для автосервиса</a><a href="sayt-vizitka/">Сайт-визитка</a><a href="zakazat-lending/">Заказать лендинг</a><a href="bot-dlya-zapisi-klientov/">Бот для записи</a>
@@ -414,7 +479,7 @@ canvas.bin{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
   </div>
 </footer>
 
-<div class="mbar" id="mbar"><a class="btn hot" href="#order">Оставить заявку <span class="ar">→</span></a></div>
+<div class="mbar" id="mbar"><a class="btn hot" href="#quiz">Рассчитать стоимость <span class="ar">→</span></a></div>
 
 <dialog class="ord" id="dlg"><form id="of" novalidate><canvas class="bin" id="binForm"></canvas>
   <button type="button" class="x" aria-label="Закрыть" onclick="this.closest('dialog').close()">×</button>
@@ -439,11 +504,52 @@ canvas.bin{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
   <div class="ok" id="ook"><div class="ic">✓</div><b>Заявка принята</b><span style="color:var(--grey)">Скоро перезвоним. Хорошего дня!</span></div>
 </form></dialog>
 
+
+<dialog class="ord" id="qz"><form id="qf" novalidate>
+  <button type="button" class="x" aria-label="Закрыть" onclick="this.closest('dialog').close()">×</button>
+  <div id="qbody">
+  <div class="qh"><span>ШАГ <b id="qn">1</b>/5</span><div class="qbar"><i id="qb"></i></div></div>
+  <div class="qs on" data-k="Ниша"><h3>Какой у вас <span class="gt">бизнес?</span></h3><div class="qo">
+    <button type="button" data-v="Салон, маникюр, косметология" data-t="site">Красота<small>салон, ногти, брови</small></button>
+    <button type="button" data-v="Барбершоп" data-t="site">Барбершоп</button>
+    <button type="button" data-v="Кондитерская, еда, цветы" data-t="shop">Еда и цветы<small>торты, кофейня, букеты</small></button>
+    <button type="button" data-v="Ателье, ремонт, мастерская" data-t="land">Ателье и ремонт<small>обувь, одежда, ключи</small></button>
+    <button type="button" data-v="Массаж, здоровье, спорт" data-t="site">Массаж и спорт</button>
+    <button type="button" data-v="Другое" data-t="land">Другое</button></div></div>
+  <div class="qs" data-k="Что нужно"><h3>Какой сайт <span class="gt">нужен?</span></h3><div class="qo">
+    <button type="button" data-v="Лендинг">Лендинг<small>одна страница, заявки</small></button>
+    <button type="button" data-v="Сайт с записью">Сайт с записью<small>клиенты записываются сами</small></button>
+    <button type="button" data-v="Каталог / магазин">Каталог<small>товары, корзина, оплата</small></button>
+    <button type="button" data-v="Не знаю">Не знаю<small>подскажите, что лучше</small></button></div></div>
+  <div class="qs" data-k="Сейчас есть"><h3>Что есть <span class="gt">сейчас?</span></h3><div class="qo">
+    <button type="button" data-v="Ничего">Ничего нет</button>
+    <button type="button" data-v="Только соцсети / Карты">Только соцсети или Карты</button>
+    <button type="button" data-v="Есть сайт, хочу новый">Есть сайт, хочу новый</button>
+    <button type="button" data-v="Сайт на конструкторе">Сайт на конструкторе</button></div></div>
+  <div class="qs" data-k="Когда"><h3>Когда нужен <span class="gt">запуск?</span></h3><div class="qo">
+    <button type="button" data-v="Срочно, на этой неделе">Срочно<small>на этой неделе</small></button>
+    <button type="button" data-v="В течение месяца">В течение месяца</button>
+    <button type="button" data-v="До Нового года">До Нового года</button>
+    <button type="button" data-v="Пока присматриваюсь">Пока присматриваюсь</button></div></div>
+  <div class="qs" data-k="fin"><h3>Ваш <span class="gt">расчёт</span></h3>
+    <div class="qres"><small id="qname">Сайт с записью</small><div class="p" id="qsum">от 10 000 ₽</div><small id="qterm">Срок 3–5 дней · оплата после готовности</small>
+      <div class="g">✳ Заявка до <span class="js-dl">31 декабря</span>: тексты и отзывы с Карт в подарок (−2 500 ₽)</div></div>
+    <div class="fl">
+      <label>Как вас зовут<input name="name" autocomplete="name" placeholder="Анна"></label>
+      <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00"></label>
+      <button class="btn hot" type="submit"><span class="bt">Закрепить цену и подарок</span> <span class="ar">→</span></button>
+    </div>
+    <small class="n">Перезвоним в течение 15 минут в рабочее время. Ни к чему не обязывает.</small></div>
+  <button type="button" class="qback" id="qback" hidden>← Назад</button>
+  </div>
+  <div class="ok" id="qok"><div class="ic">✓</div><b>Заявка принята</b><span style="color:var(--grey)">Скоро перезвоним и закрепим цену. Хорошего дня!</span></div>
+</form></dialog>
+
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
 const FS_EMAIL="lasharajacai23051998@hotmail.com";
-const dlg=$('dlg'),f=$('of'),bt=f.querySelector('.bt'),sb=f.querySelector('button[type=submit]');
+const dlg=$('dlg'),f=$('of');
 const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
 
 function openOrder(svc,msg){
@@ -454,30 +560,49 @@ function openOrder(svc,msg){
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#order"]');if(!a)return;e.preventDefault();openOrder(a.dataset.svc,a.dataset.msg)});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
-f.addEventListener('submit',e=>{e.preventDefault();
-  const d=new FormData(f),name=(d.get('name')||'').trim(),phone=(d.get('phone')||'').trim();
-  if(!name){f.name.focus();f.name.style.borderColor='var(--red)';return}
-  if(phone.replace(/\D/g,'').length<10){f.phone.focus();f.phone.style.borderColor='var(--red)';return}
-  sb.disabled=true;bt.textContent='Отправляем…';
-  const fields={'Имя':name,'Телефон':phone,'Почта':d.get('email')||'—','Что нужно':d.get('svc'),'Комментарий':d.get('msg')||'—'};
-  const send=()=>fetch('https://formsubmit.co/ajax/'+FS_EMAIL,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Новая заявка BLINK — '+name,_template:'table',...fields})});
-  let done=false;
-  const fin=()=>{if(done)return;done=true;try{ym(114879700,'reachGoal','lead')}catch(_){}$('ofb').style.display='none';$('ook').style.display='block';f.reset();sb.disabled=false;bt.textContent='Отправить заявку'};
-  setTimeout(fin,3500);
-  send().then(r=>{if(r.ok)fin();else return send().then(fin)}).catch(()=>{if(done)return;done=true;sb.disabled=false;bt.textContent='Отправить заявку';alert('Нет соединения с интернетом. Попробуйте ещё раз.')});
-});
+/* UTM: запоминаем источник */
+const UK=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
+try{const u=new URLSearchParams(location.search);if(UK.some(k=>u.get(k)))sessionStorage.setItem('utm',UK.map(k=>u.get(k)?k.slice(4)+'='+u.get(k):'').filter(Boolean).join(', '))}catch(_){}
+const src=()=>{try{return sessionStorage.getItem('utm')||document.referrer||'прямой заход'}catch(_){return '—'}};
+const goal=g=>{try{ym(114879700,'reachGoal',g)}catch(_){}};
 
-const T={land:{n:'Лендинг',p:8000,d:[2,3],inc:[],svc:'Лендинг'},site:{n:'Сайт с записью',p:10000,d:[3,5],inc:['book','reviews'],svc:'Сайт с записью'},shop:{n:'Каталог',p:15000,d:[5,7],inc:['pay'],svc:'Каталог / магазин'}};
-const A={book:{n:'онлайн-запись',p:2000},pay:{n:'онлайн-оплата',p:3000},reviews:{n:'отзывы с Карт',p:1000},bot:{n:'Telegram-бот',p:4000,dd:1},texts:{n:'тексты под ключ',p:1500}};
-let ct='site';const ca=new Set();
-function calc(){const t=T[ct];let s=t.p,x=0;const pk=[];
-  document.querySelectorAll('#cType .opt').forEach(o=>o.setAttribute('aria-checked',o.dataset.v===ct));
-  document.querySelectorAll('#cAdd .opt').forEach(o=>{const v=o.dataset.v,inc=t.inc.includes(v),on=!inc&&ca.has(v);o.classList.toggle('inc',inc);o.disabled=inc;o.setAttribute('aria-pressed',on);if(on){s+=A[v].p;x+=A[v].dd||0;pk.push(A[v].n)}});
-  $('cSum').textContent=fmt(s);$('cTerm').textContent='Срок ≈ '+(t.d[0]+x)+'–'+(t.d[1]+x)+' дней';
-  $('cGo').dataset.svc=t.svc;$('cGo').dataset.msg='Калькулятор: '+t.n+(pk.length?' + '+pk.join(', '):'')+' ≈ '+fmt(s)+' ₽';}
-document.querySelectorAll('#cType .opt').forEach(o=>o.addEventListener('click',()=>{ct=o.dataset.v;calc()}));
-document.querySelectorAll('#cAdd .opt').forEach(o=>o.addEventListener('click',()=>{const v=o.dataset.v;ca.has(v)?ca.delete(v):ca.add(v);calc()}));
-calc();
+function lead(form,body,ok,fields,label){
+  const sb=form.querySelector('button[type=submit]'),bt=sb.querySelector('.bt'),bl=bt.textContent;
+  const name=(form.name.value||'').trim(),phone=(form.phone.value||'').trim();
+  if(!name){form.name.focus();form.name.style.borderColor='var(--red)';return}
+  if(phone.replace(/\D/g,'').length<10){form.phone.focus();form.phone.style.borderColor='var(--red)';return}
+  sb.disabled=true;bt.textContent='Отправляем…';
+  const all={'Имя':name,'Телефон':phone,...fields,'Источник':src()};
+  const send=()=>fetch('https://formsubmit.co/ajax/'+FS_EMAIL,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:label+' — '+name,_template:'table',...all})});
+  let done=false;
+  const fin=()=>{if(done)return;done=true;goal('lead');body.style.display='none';ok.style.display='block';form.reset();sb.disabled=false;bt.textContent=bl};
+  setTimeout(fin,3500);
+  send().then(r=>{if(r.ok)fin();else return send().then(fin)}).catch(()=>{if(done)return;done=true;sb.disabled=false;bt.textContent=bl;alert('Нет соединения с интернетом. Попробуйте ещё раз.')});
+}
+f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f);
+  lead(f,$('ofb'),$('ook'),{'Почта':d.get('email')||'—','Что нужно':d.get('svc'),'Комментарий':d.get('msg')||'—'},'Новая заявка BLINK')});
+
+/* квиз */
+const qz=$('qz'),qf=$('qf'),QS=[...qf.querySelectorAll('.qs')];let qi=0,qStarted=false,qDone=false;const QA={};
+const P={'Лендинг':[8000,'2–3 дня','Лендинг'],'Сайт с записью':[10000,'3–5 дней','Сайт с записью'],'Каталог / магазин':[15000,'5–7 дней','Каталог']};
+const REC={site:'Сайт с записью',shop:'Каталог / магазин',land:'Лендинг'};
+function qshow(i){qi=i;QS.forEach((x,j)=>x.classList.toggle('on',j===i));$('qn').textContent=i+1;$('qb').style.width=(i+1)*20+'%';$('qback').hidden=i===0;
+  if(i===4){let t=QA['Что нужно'];const rec=t==='Не знаю';if(rec)t=REC[QA._t]||'Сайт с записью';const pr=P[t];
+    $('qname').textContent=pr[2]+(rec?' — рекомендуем для вашей ниши':'');$('qsum').textContent='от '+fmt(pr[0])+' ₽';$('qterm').textContent='Срок '+pr[1]+' · оплата после готовности';QA._calc=pr[2]+' от '+fmt(pr[0])+' ₽';
+    if(!qDone){qDone=true;goal('quiz_done')}setTimeout(()=>qf.name.focus(),350)}}
+qf.querySelectorAll('.qo button').forEach(b=>b.addEventListener('click',()=>{const st=b.closest('.qs');st.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));
+  QA[st.dataset.k]=b.dataset.v;if(b.dataset.t)QA._t=b.dataset.t;if(!qStarted){qStarted=true;goal('quiz_start')}setTimeout(()=>qshow(qi+1),180)}));
+$('qback').addEventListener('click',()=>qshow(Math.max(0,qi-1)));
+function openQuiz(){$('qbody').style.display='';$('qok').style.display='none';qz.showModal();goal('quiz_open')}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#quiz"]');if(!a)return;e.preventDefault();openQuiz()});
+qz.addEventListener('click',e=>{if(e.target===qz)qz.close()});
+qf.addEventListener('submit',e=>{e.preventDefault();lead(qf,$('qbody'),$('qok'),{'Ниша':QA['Ниша']||'—','Что нужно':QA['Что нужно']||'—','Сейчас есть':QA['Сейчас есть']||'—','Когда':QA['Когда']||'—','Расчёт':QA._calc||'—'},'Квиз BLINK');qStarted=false;qDone=false;setTimeout(()=>{qshow(0);qf.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'))},4000)});
+if(location.hash==='#quiz')setTimeout(openQuiz,600);
+
+/* дедлайн оффера: конец текущего месяца */
+(()=>{const n=new Date(),end=new Date(n.getFullYear(),n.getMonth()+1,0),M=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  const t=end.getDate()+' '+M[end.getMonth()];document.querySelectorAll('.js-dl').forEach(x=>x.textContent=t);
+  const left=end.getDate()-n.getDate()+1;document.querySelectorAll('.js-left').forEach(x=>x.textContent=left<=1?'последний день':'осталось '+left+' '+(left%10===1&&left%100!==11?'день':left%10>=2&&left%10<=4&&(left%100<10||left%100>=20)?'дня':'дней'))})();
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.rv').forEach(el=>{const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));el.style.transitionDelay=(sib.indexOf(el)%4)*90+'ms';io.observe(el)});
