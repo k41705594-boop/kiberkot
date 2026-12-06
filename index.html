@@ -368,6 +368,10 @@ section{padding:112px 0}
  .whys{grid-template-columns:1fr}.wh{padding:28px}.who{padding:24px}
  .log li{grid-template-columns:1fr;gap:4px}.log{font-size:14px}
 }
+/* v6: плавающая кнопка всегда */
+.mbar{display:block;left:auto;right:24px;bottom:24px}.mbar .btn{width:auto;box-shadow:0 16px 40px -14px rgba(0,0,0,.55)}
+.final{padding-bottom:110px}
+@media(max-width:680px){.mbar{left:12px;right:12px;bottom:12px}.mbar .btn{width:100%}.final{padding-bottom:96px}}
 </style>
 <script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r)return}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114879700,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
 <noscript><div><img src="https://mc.yandex.ru/watch/114879700" style="position:absolute;left:-9999px" alt=""></div></noscript>
@@ -377,7 +381,7 @@ section{padding:112px 0}
 <header class="nav"><div class="wrap"><div class="bar">
   <a class="logo" href="#top">BLINK<sup>®</sup></a>
   <nav class="links"><a href="#process">Процесс</a><a href="#prices">Цены</a><a href="#faq">Вопросы</a><a href="#works">Работы</a></nav>
-  <a class="btn hot" href="#quiz"><span class="lg">Рассчитать стоимость</span><span class="sm">Узнать цену</span></a>
+  <a class="btn hot" href="#order"><span class="lg">Заказать сайт</span><span class="sm">Заказать</span></a>
 </div></div></header>
 
 <section class="hero">
@@ -446,7 +450,7 @@ section{padding:112px 0}
       <div class="wh rv"><span class="mono">owner: вы</span><h3>Всё оформлено на вас</h3><p>Код, домен и доступы — ваши с первого дня. Захотите уйти — забираете всё, никто не держит в заложниках.</p></div>
       <div class="wh rv"><span class="mono">≤ 5 дней</span><h3>Срок и цена — до старта</h3><p>Называем сумму и срок до начала работы и не меняем. После запуска 30 дней бесплатно меняем тексты, цены и фото.</p></div>
     </div>
-    <div class="who rv"><span class="mono">// кто делает</span><p>«Меня зовут Кирилл, я основатель BLINK. Каждый сайт студии я делаю сам — от структуры и текстов до кода и подключения домена. Менеджеров и пересказов между нами нет. Сначала показываю результат, и только потом мы говорим об оплате.»</p></div>
+    <div class="who rv"><span class="mono">// о студии</span><p>«Меня зовут Кирилл, я основатель BLINK. Каждый сайт студии мы делаем с душой: дизайн, разработка, тексты и запуск — всё внутри BLINK, без подрядчиков. Сначала показываем результат, и только потом говорим об оплате.»</p></div>
   </div>
 </section>
 
@@ -608,11 +612,11 @@ section{padding:112px 0}
       <a href="sayt-dlya-barbershopa/">Сайт для барбершопа</a><a href="sayt-dlya-konditerskoy/">Сайт для кондитерской</a><a href="sayt-dlya-massazhista/">Сайт для массажиста</a><a href="sayt-dlya-manikyura/">Сайт для маникюра</a><a href="sayt-dlya-salona-krasoty/">Сайт для салона красоты</a><a href="sayt-dlya-remonta-obuvi/">Сайт для ремонта обуви</a><a href="sayt-dlya-avtoservisa/">Сайт для автосервиса</a><a href="sayt-vizitka/">Сайт-визитка</a><a href="zakazat-lending/">Заказать лендинг</a><a href="bot-dlya-zapisi-klientov/">Бот для записи</a>
     </div>
     <div class="mark" aria-hidden="true">BLINK®</div>
-    <div class="legal"><span>© 2026 BLINK® — студия сайтов для бизнеса</span><span>Москва и онлайн · ежедневно 9:00–22:00</span><a href="tel:+79059520727">+7 905 952-07-27</a><a href="#top">Наверх ↑</a></div>
+    <div class="legal"><span>© 2026 BLINK® — студия сайтов для бизнеса</span><span>Москва и онлайн · ежедневно 9:00–22:00 · <a href="https://wa.me/79059520727" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/sibir_21" target="_blank" rel="noopener">Telegram</a></span><a href="tel:+79059520727">+7 905 952-07-27</a><a href="#top">Наверх ↑</a></div>
   </div>
 </footer>
 
-<div class="mbar" id="mbar"><a class="btn hot" href="#quiz">Рассчитать стоимость <span class="ar">→</span></a></div>
+<div class="mbar on" id="mbar"><a class="btn hot" href="#order">Заказать сайт <span class="ar">→</span></a></div>
 
 <dialog class="ord" id="dlg"><form id="of" novalidate><canvas class="bin" id="binForm"></canvas>
   <button type="button" class="x" aria-label="Закрыть" onclick="this.closest('dialog').close()">×</button>
@@ -741,7 +745,7 @@ if(location.hash==='#quiz')setTimeout(openQuiz,600);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.rv').forEach(el=>{const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));el.style.transitionDelay=(sib.indexOf(el)%4)*90+'ms';io.observe(el)});
 const hero=document.querySelector('.hero'),foot=$('contacts'),mbar=$('mbar');let hv=true,fv=false;
-const upd=()=>mbar.classList.toggle('on',!hv&&!fv);
+const upd=()=>{};
 new IntersectionObserver(es=>{hv=es[0].isIntersecting;upd()}).observe(hero);
 new IntersectionObserver(es=>{fv=es[0].isIntersecting;upd()}).observe(foot);
 
