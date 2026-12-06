@@ -334,6 +334,40 @@ h1{font-size:clamp(46px,6.2vw,96px)}
  .nudge{padding:20px}.nudge .btn{width:100%}
  #pain{padding-top:90px}
 }
+/* v5: отступы + почему мы */
+section{padding:112px 0}
+#prices,#get,#faq{padding-top:0}
+.proc{padding:104px 0}
+#pain{padding-top:0}
+.head{margin-bottom:52px}
+.nudge,.pnext{margin-top:28px}
+.final{padding-top:112px}.mark{margin:64px 0 24px}
+.whys{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
+.wh{grid-column:span 2;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:34px}
+.wh1{grid-column:span 6;background:var(--ink);color:#fff;border-color:var(--ink);display:grid;grid-template-columns:.9fr 1.1fr;gap:10px 40px;align-items:end}
+.wh1 .mono{grid-column:1/-1}.wh1 h3{font:400 clamp(34px,3.6vw,52px)/1 var(--serif)!important;margin:0!important}.wh1 p{color:rgba(255,255,255,.75)!important}
+.wh:nth-child(4),.wh:nth-child(5){grid-column:span 3}
+.wh .mono{font:500 13px "JetBrains Mono",monospace;color:var(--red)}
+.wh h3{font:600 21px/1.25 var(--sans);letter-spacing:0;margin:18px 0 10px}.wh p{color:var(--grey);font-size:16.5px;line-height:1.6}
+.who{margin-top:22px;padding:30px 34px;border-left:3px solid var(--red);background:var(--card);border-radius:0 var(--r) var(--r) 0}
+.who .mono{font:500 13px "JetBrains Mono",monospace;color:var(--grey)}.who p{font:400 clamp(22px,2.2vw,28px)/1.35 var(--serif);margin-top:10px;max-width:900px}
+.log{list-style:none;border-top:1px solid var(--lined);font:400 15px/1.6 "JetBrains Mono",monospace}
+.log li{display:grid;grid-template-columns:110px 300px 1fr;gap:6px 24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--lined)}
+.log time{color:#ff8a3d}.log code{color:#fff}.log .ok{display:none}
+.log p{font:400 16.5px/1.6 var(--sans);color:rgba(255,255,255,.72)}
+.log code::after{content:"  ✓";color:#3ddc84}
+.log .last{grid-template-columns:1fr;border-bottom:0}.log .last code::after{content:none}.log .last a{color:#fff;border-bottom:1px solid var(--red)}
+.log .last i{display:inline-block;width:8px;height:15px;background:var(--red);margin-left:6px;vertical-align:-2px;animation:bl 1s steps(1) infinite}
+.log .last{display:block}
+@media(max-width:1020px){.whys{grid-template-columns:1fr 1fr}.wh,.wh:nth-child(4),.wh:nth-child(5){grid-column:span 1}.wh1{grid-column:1/-1;grid-template-columns:1fr}.log li{grid-template-columns:90px 1fr}.log p{grid-column:1/-1}}
+@media(max-width:680px){
+ section{padding:68px 0}#prices,#get,#faq,#pain{padding-top:0}
+ .proc{padding:60px 0}
+ .head{margin-bottom:30px}.nudge,.pnext{margin-top:20px}
+ .final{padding-top:76px}.mark{margin:40px 0 20px}
+ .whys{grid-template-columns:1fr}.wh{padding:28px}.who{padding:24px}
+ .log li{grid-template-columns:1fr;gap:4px}.log{font-size:14px}
+}
 </style>
 <script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r)return}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114879700,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
 <noscript><div><img src="https://mc.yandex.ru/watch/114879700" style="position:absolute;left:-9999px" alt=""></div></noscript>
@@ -352,7 +386,7 @@ h1{font-size:clamp(46px,6.2vw,96px)}
     <div>
       <span class="pill"><i></i>Студия сайтов · Москва · принимаем проекты</span>
       <h1>Сайт, который <em>записывает</em> клиентов, <span style="white-space:nowrap">пока вы&nbsp;работаете<span class="ast">✳</span></span></h1>
-      <p class="sub">Для салонов, барбершопов, мастеров, кондитерских и ателье. Запуск — не дольше 5 дней. Без предоплаты: сначала показываем готовый сайт, потом вы решаете.</p>
+      <p class="sub">Пишем на своём коде под вашу нишу и запускаем за 5 дней. Сначала — бесплатное демо вашего сайта, оплата после приёмки, сайт и домен ваши.</p>
       <p class="plist">Лендинг <b>от 7 000 ₽</b> · с онлайн-записью <b>от 15 000 ₽</b> · оплата после приёмки</p>
       <div class="cta">
         <a class="btn hot" href="#quiz">Рассчитать стоимость за 1 минуту <span class="ar">→</span></a>
@@ -400,15 +434,19 @@ h1{font-size:clamp(46px,6.2vw,96px)}
 
 
 
-<section id="pain">
+
+
+<section id="why">
   <div class="wrap">
-    <div class="head rv"><div><span class="eyebrow">Зачем сайт</span><h2 class="t">Без сайта клиенты <em>уходят тихо</em></h2></div><p>Вы не видите этих людей — они просто записываются к другим.</p></div>
-    <div class="objs">
-      <div class="ob rv"><span class="q">Вечером записаться некуда</span><p>Человек решил записаться в 23:00, вы не отвечаете — и он записывается к тем, у кого есть кнопка «Записаться».</p></div>
-      <div class="ob rv"><span class="q">Вас не находят в поиске</span><p>По запросу «маникюр рядом» Яндекс показывает сайты. Нет сайта — клиент видит других мастеров.</p></div>
-      <div class="ob rv"><span class="q">Реклама уходит в пустоту</span><p>Ссылка ведёт в соцсеть или на Авито, где рядом лента конкурентов. Сайт показывает только вас.</p></div>
-      <div class="ob rv"><span class="q">Одни и те же вопросы</span><p>«Сколько стоит?», «Где вы?», «Есть окно в субботу?» На сайте ответы уже есть — вам приходит готовая заявка.</p></div>
+    <div class="head rv"><div><span class="eyebrow">Почему BLINK</span><h2 class="t">Сначала сайт — <em>потом оплата</em></h2></div><p>Пять причин, по которым с нами спокойно.</p></div>
+    <div class="whys">
+      <div class="wh wh1 rv"><span class="mono">demo → ok → pay</span><h3>Сначала демо, потом решение</h3><p>Делаем бесплатное демо вашего сайта и присылаем ссылку. Открываете с телефона, смотрите. Платите после приёмки, когда всё понравилось. Не подошло — вы ничего не должны.</p></div>
+      <div class="wh rv"><span class="mono">&lt;/code&gt;</span><h3>Свой код, без конструктора</h3><p>Пишем сайт вручную, без Тильды и шаблонов. Ежемесячных подписок нет, хостинг бесплатный.</p></div>
+      <div class="wh rv"><span class="mono">niche.ready</span><h3>Готовые решения под нишу</h3><p>Барбершопы, салоны, маникюр, массаж, кондитерские, ремонт обуви, автосервисы — знаем, что ищет ваш клиент, и не начинаем с пустого листа.</p></div>
+      <div class="wh rv"><span class="mono">owner: вы</span><h3>Всё оформлено на вас</h3><p>Код, домен и доступы — ваши с первого дня. Захотите уйти — забираете всё, никто не держит в заложниках.</p></div>
+      <div class="wh rv"><span class="mono">≤ 5 дней</span><h3>Срок и цена — до старта</h3><p>Называем сумму и срок до начала работы и не меняем. После запуска 30 дней бесплатно меняем тексты, цены и фото.</p></div>
     </div>
+    <div class="who rv"><span class="mono">// кто делает</span><p>«Меня зовут Кирилл, я основатель BLINK. Каждый сайт студии я делаю сам — от структуры и текстов до кода и подключения домена. Менеджеров и пересказов между нами нет. Сначала показываю результат, и только потом мы говорим об оплате.»</p></div>
   </div>
 </section>
 
@@ -460,27 +498,26 @@ h1{font-size:clamp(46px,6.2vw,96px)}
   <div class="wrap">
     <div class="head rv"><div><span class="eyebrow">Результат</span><h2 class="t">Что у вас будет <em>через 5 дней</em></h2></div><p>Не «макет в фигме», а работающий сайт, который уже принимает заявки.</p></div>
     <div class="gets">
-      <div class="gt1 rv"><span class="mono">01</span><h3>Сайт на вашем домене</h3><p>Открывается по адресу вашего бизнеса, быстро и с телефона.</p></div>
-      <div class="gt1 rv"><span class="mono">02</span><h3>Заявки и записи</h3><p>Клиент оставляет заявку или записывается — вам приходит уведомление.</p></div>
-      <div class="gt1 rv"><span class="mono">03</span><h3>Вас видно в поиске</h3><p>Заголовки, описания, разметка и карта сайта настроены для Яндекса и Google.</p></div>
-      <div class="gt1 rv"><span class="mono">04</span><h3>Статистика</h3><p>Яндекс Метрика: сколько людей зашло и сколько оставило заявку.</p></div>
-      <div class="gt1 rv"><span class="mono">05</span><h3>Всё ваше</h3><p>Сайт, домен и доступы оформлены на вас. Никаких подписок.</p></div>
-      <div class="gt1 rv"><span class="mono">06</span><h3>30 дней правок</h3><p>Меняем тексты, цены и фото по первой просьбе — бесплатно.</p></div>
+      <div class="gt1 rv"><h3>Сайт на вашем домене</h3><p>Открывается по адресу вашего бизнеса, быстро и с телефона.</p></div>
+      <div class="gt1 rv"><h3>Заявки и записи</h3><p>Клиент оставляет заявку или записывается — вам приходит уведомление.</p></div>
+      <div class="gt1 rv"><h3>Вас видно в поиске</h3><p>Заголовки, описания, разметка и карта сайта настроены для Яндекса и Google.</p></div>
+      <div class="gt1 rv"><h3>Статистика</h3><p>Яндекс Метрика: сколько людей зашло и сколько оставило заявку.</p></div>
+      <div class="gt1 rv"><h3>Всё ваше</h3><p>Сайт, домен и доступы оформлены на вас. Никаких подписок.</p></div>
+      <div class="gt1 rv"><h3>30 дней правок</h3><p>Меняем тексты, цены и фото по первой просьбе — бесплатно.</p></div>
     </div>
-    <div class="nudge rv"><span>Сколько это будет стоить вам?</span><a class="btn dark" href="#quiz">Рассчитать за 1 минуту <span class="ar">→</span></a></div>
   </div>
 </section>
 
 <section class="proc" id="process">
   <div class="wrap">
-    <div class="head rv"><div><span class="eyebrow">Процесс</span><h2 class="t">Четыре шага <em>до запуска</em></h2></div><p style="color:rgba(255,255,255,.55)">Прозрачно, по срокам и без лишней бюрократии.</p></div>
-    <div class="steps">
-      <div class="sp rv"><span class="n">01</span><h3>Бриф</h3><p>15-минутный звонок: разбираем бизнес, клиентов и задачи сайта.</p><span class="tm">День 1</span></div>
-      <div class="sp rv"><span class="n">02</span><h3>Концепция</h3><p>Структура, тексты и визуальный стиль под вашу нишу.</p><span class="tm">День 1–2</span></div>
-      <div class="sp rv"><span class="n">03</span><h3>Разработка</h3><p>Собираем сайт, показываем и вносим правки, пока не станет идеально.</p><span class="tm">День 2–4</span></div>
-      <div class="sp rv"><span class="n">04</span><h3>Запуск</h3><p>Оплата после приёмки, подключаем домен, SEO и аналитику.</p><span class="tm">День 3–5</span></div>
-    </div>
-    <p class="pnext rv">Начнём с шага 1 — <a href="#quiz">рассчитайте стоимость →</a></p>
+    <div class="head rv"><div><span class="eyebrow">Процесс</span><h2 class="t">Как мы <em>работаем</em></h2></div><p style="color:rgba(255,255,255,.55)">Прозрачно, по срокам и без лишней бюрократии.</p></div>
+    <ol class="log rv">
+      <li><time>день 1</time><code>$ blink brief</code><span class="ok">✓</span><p>Вы оставляете заявку, мы созваниваемся на 15 минут: услуги, цены, фото, что важно показать.</p></li>
+      <li><time>день 1–2</time><code>$ blink demo --niche=ваша</code><span class="ok">✓</span><p>Собираем демо на решении для вашей ниши и присылаем ссылку — бесплатно.</p></li>
+      <li><time>день 2–4</time><code>$ blink edit</code><span class="ok">✓</span><p>Вносим правки, пока не скажете «да».</p></li>
+      <li><time>день 3–5</time><code>$ blink deploy --domain</code><span class="ok">✓</span><p>Подключаем домен, SEO и Метрику. Оплата — после приёмки.</p></li>
+      <li class="last"><code>&gt; сайт готов. <a href="#quiz">рассчитать стоимость →</a></code><i></i></li>
+    </ol>
   </div>
 </section>
 
@@ -488,7 +525,7 @@ h1{font-size:clamp(46px,6.2vw,96px)}
   <div class="wrap">
     <div class="head rv"><div><span class="eyebrow">Сомнения</span><h2 class="t">Честно <em>о главном</em></h2></div><p>Четыре вопроса, которые задаёт почти каждый перед заказом.</p></div>
     <div class="objs">
-      <div class="ob rv"><span class="q">«Это дорого»</span><p>Посчитайте на своих цифрах. Например, средний чек 2 000 ₽ и сайт приносит 4 записи в месяц — это 8 000 ₽: лендинг окупается за первый месяц. Подписок за конструктор нет, хостинг бесплатный, платите только за домен — около 500–900 ₽ в год.</p></div>
+      <div class="ob rv"><span class="q">«Это дорого»</span><p>Цену фиксируем до старта и не меняем. Свой код вместо конструктора — поэтому нет подписок, хостинг бесплатный, а платите вы один раз и только после приёмки.</p></div>
       <div class="ob rv"><span class="q">«Это долго»</span><p>Не дольше 5 дней. От вас — 15 минут на разговор и фото работ. Тексты, дизайн и настройку делаем мы. Срок фиксируем до старта.</p></div>
       <div class="ob rv"><span class="q">«А вдруг не сделают»</span><p>Вы ничем не рискуете: предоплаты нет. Сначала видите готовый сайт по ссылке и открываете его с телефона. Платите только после приёмки.</p></div>
       <div class="ob rv"><span class="q">«А если не понравится»</span><p>До оплаты вносим правки, пока не скажете «да». После запуска ещё 30 дней бесплатно меняем тексты, цены и фото. Сайт и домен оформлены на вас.</p></div>
@@ -545,6 +582,18 @@ h1{font-size:clamp(46px,6.2vw,96px)}
       <div class="who"><span class="st">★★★★★</span><b>Руслан</b> · мастерская «Подкаблучник»</div></div>
     </div>
     <div class="nudge rv"><span>Хотите такой же сайт для своего бизнеса?</span><a class="btn hot" href="#quiz">Рассчитать стоимость <span class="ar">→</span></a></div>
+  </div>
+</section>
+
+<section id="pain">
+  <div class="wrap">
+    <div class="head rv"><div><span class="eyebrow">Если ещё сомневаетесь</span><h2 class="t">Без сайта клиенты <em>уходят тихо</em></h2></div><p>Вы не видите этих людей — они просто записываются к другим.</p></div>
+    <div class="objs">
+      <div class="ob rv"><span class="q">Вечером записаться некуда</span><p>Человек решил записаться в 23:00, вы не отвечаете — и он записывается к тем, у кого есть кнопка «Записаться».</p></div>
+      <div class="ob rv"><span class="q">Вас не находят в поиске</span><p>По запросу «маникюр рядом» Яндекс показывает сайты. Нет сайта — клиент видит других мастеров.</p></div>
+      <div class="ob rv"><span class="q">Реклама уходит в пустоту</span><p>Ссылка ведёт в соцсеть или на Авито, где рядом лента конкурентов. Сайт показывает только вас.</p></div>
+      <div class="ob rv"><span class="q">Одни и те же вопросы</span><p>«Сколько стоит?», «Где вы?», «Есть окно в субботу?» На сайте ответы уже есть — вам приходит готовая заявка.</p></div>
+    </div>
   </div>
 </section>
 
