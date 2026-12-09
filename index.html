@@ -627,6 +627,12 @@ section{padding:112px 0}
     <div class="fl">
       <label>Как вас зовут<input name="name" autocomplete="name" placeholder="Анна"></label>
       <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00"></label>
+      <div><span style="font-size:13px;color:var(--grey);display:block;margin-bottom:7px">Как удобнее связаться</span><div class="chips">
+        <label><input type="radio" name="via" value="Позвонить" checked><span>Позвонить</span></label>
+        <label><input type="radio" name="via" value="WhatsApp"><span>WhatsApp</span></label>
+        <label><input type="radio" name="via" value="Telegram"><span>Telegram</span></label>
+        <label><input type="radio" name="via" value="MAX"><span>MAX</span></label>
+      </div></div>
       <div><span style="font-size:13px;color:var(--grey);display:block;margin-bottom:7px">Что нужно</span><div class="chips">
         <label><input type="radio" name="svc" value="Лендинг"><span>Лендинг</span></label>
         <label><input type="radio" name="svc" value="Сайт с записью" checked><span>Сайт с записью</span></label>
@@ -634,7 +640,7 @@ section{padding:112px 0}
         <label><input type="radio" name="svc" value="Интернет-магазин"><span>Магазин</span></label>
         <label><input type="radio" name="svc" value="Другое"><span>Другое</span></label>
       </div></div>
-      <label>Комментарий<textarea name="msg" placeholder="Например: барбершоп в Марьино, нужна онлайн-запись"></textarea></label>
+      <label>Какой сайт вы хотите<textarea name="msg" placeholder="Например: барбершоп в Марьино, нужна онлайн-запись, есть фото работ"></textarea></label>
       <button class="btn hot" type="submit"><span class="bt">Получить расчёт</span> <span class="ar">→</span></button>
     </div>
     <small class="n">Нажимая кнопку, вы соглашаетесь на обработку контактных данных для связи по заявке.</small>
@@ -677,6 +683,12 @@ section{padding:112px 0}
     <div class="fl">
       <label>Как вас зовут<input name="name" autocomplete="name" placeholder="Анна"></label>
       <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00"></label>
+      <div><span style="font-size:13px;color:var(--grey);display:block;margin-bottom:7px">Как удобнее связаться</span><div class="chips">
+        <label><input type="radio" name="via" value="Позвонить" checked><span>Позвонить</span></label>
+        <label><input type="radio" name="via" value="WhatsApp"><span>WhatsApp</span></label>
+        <label><input type="radio" name="via" value="Telegram"><span>Telegram</span></label>
+        <label><input type="radio" name="via" value="MAX"><span>MAX</span></label>
+      </div></div>
       <button class="btn hot" type="submit"><span class="bt" id="qbt">Закрепить цену</span> <span class="ar">→</span></button>
     </div>
     <small class="n">Перезвоним в течение 15 минут в рабочее время. Ни к чему не обязывает.</small></div>
@@ -720,7 +732,7 @@ function lead(form,body,ok,fields,label){
   send().then(r=>{if(r.ok)fin();else return send().then(fin)}).catch(()=>{if(done)return;done=true;sb.disabled=false;bt.textContent=bl;alert('Нет соединения с интернетом. Попробуйте ещё раз.')});
 }
 f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f);
-  lead(f,$('ofb'),$('ook'),{'Почта':d.get('email')||'—','Что нужно':d.get('svc'),'Комментарий':d.get('msg')||'—'},'Новая заявка BLINK')});
+  lead(f,$('ofb'),$('ook'),{'Связаться':d.get('via'),'Что нужно':d.get('svc'),'Какой сайт':d.get('msg')||'—'},'Новая заявка BLINK')});
 
 /* квиз */
 const qz=$('qz'),qf=$('qf'),QS=[...qf.querySelectorAll('.qs')];let qi=0,qStarted=false,qDone=false;const QA={};
@@ -736,7 +748,7 @@ $('qback').addEventListener('click',()=>qshow(Math.max(0,qi-1)));
 function openQuiz(plan){$('qbody').style.display='';$('qok').style.display='none';if(plan&&P[plan]){QA['Что нужно']=plan;qshow(4)}qz.showModal();goal('quiz_open')}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#quiz"]');if(!a)return;e.preventDefault();openQuiz(a.dataset.plan)});
 qz.addEventListener('click',e=>{if(e.target===qz)qz.close()});
-qf.addEventListener('submit',e=>{e.preventDefault();lead(qf,$('qbody'),$('qok'),{'Ниша':QA['Ниша']||'—','Что нужно':QA['Что нужно']||'—','Сейчас есть':QA['Сейчас есть']||'—','Когда':QA['Когда']||'—','Расчёт':QA._calc||'—'},'Квиз BLINK');qStarted=false;qDone=false;setTimeout(()=>{qshow(0);qf.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'))},4000)});
+qf.addEventListener('submit',e=>{e.preventDefault();lead(qf,$('qbody'),$('qok'),{'Связаться':(qf.querySelector('input[name=via]:checked')||{}).value||'—','Ниша':QA['Ниша']||'—','Что нужно':QA['Что нужно']||'—','Сейчас есть':QA['Сейчас есть']||'—','Когда':QA['Когда']||'—','Расчёт':QA._calc||'—'},'Квиз BLINK');qStarted=false;qDone=false;setTimeout(()=>{qshow(0);qf.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'))},4000)});
 if(location.hash==='#quiz')setTimeout(openQuiz,600);
 
 
