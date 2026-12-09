@@ -108,7 +108,7 @@ const page = p => {
 <section class="blk pad"><div class="idx"><div class="k">Ещё делаем</div><div class="more">${others}</div></div></section>
 </main>
 <footer class="foot pad"><h2>Давайте обсудим<span class="ast">✳</span></h2>
-  <p class="links"><a href="tel:+79168899364">+7 916 889-93-64</a><a href="https://wa.me/79168899364" target="_blank" rel="noopener">WhatsApp ↗</a><a href="https://t.me/blink_study" target="_blank" rel="noopener">Telegram ↗</a><a href="https://max.ru/" target="_blank" rel="noopener">MAX ↗</a></p>
+  <p class="links"><a href="tel:+79168899364">+7 916 889-93-64</a><a href="https://wa.me/79168899364" target="_blank" rel="noopener">WhatsApp ↗</a><a href="https://t.me/blink_studi" target="_blank" rel="noopener">Telegram ↗</a><a href="https://max.ru/" target="_blank" rel="noopener">MAX ↗</a></p>
   <p class="legal">© 2026 BLINK® · сайты и боты для бизнеса · <a href="/">блинк.site</a></p></footer>
 <a class="fab" href="${WA('Хочу: '+p.h.toLowerCase()+'. Можно бесплатное демо?')}" target="_blank" rel="noopener">Написать в WhatsApp ↗</a>
 </body></html>
