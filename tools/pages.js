@@ -1,7 +1,7 @@
 // Generates SEO landing pages per niche + sitemap.xml. Run: node tools/pages.js
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), SITE = 'https://xn--90aogcl.site';
-const WA = t => 'https://wa.me/79059520727?text=' + encodeURIComponent('Здравствуйте! ' + t);
+const WA = t => 'https://wa.me/79168899364?text=' + encodeURIComponent('Здравствуйте! ' + t);
 
 const P = [
  {slug:'sayt-dlya-salona-krasoty', h:'Сайт для салона красоты', q:'сайт для салона красоты',
@@ -61,7 +61,7 @@ const page = p => {
   const url = `${SITE}/${p.slug}/`, title = `${p.h} — от ${p.price} ₽ за ${p.term} | BLINK`;
   const desc = `${p.h} под ключ: ${p.lead.split('.')[0].toLowerCase()}. От ${p.price} ₽, ${p.term}. Демо бесплатно — платите, когда понравилось.`;
   const ld = {"@context":"https://schema.org","@graph":[
-    {"@type":"Service","name":p.h,"serviceType":p.q,"url":url,"areaServed":"RU","provider":{"@type":"Organization","name":"BLINK","url":SITE+'/',"telephone":"+79059520727"},
+    {"@type":"Service","name":p.h,"serviceType":p.q,"url":url,"areaServed":"RU","provider":{"@type":"Organization","name":"BLINK","url":SITE+'/',"telephone":"+79168899364"},
      "offers":{"@type":"Offer","price":p.price.replace(/\s/g,''),"priceCurrency":"RUB"}},
     {"@type":"FAQPage","mainEntity":p.faq.map(([q,a])=>({"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}}))},
     {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BLINK","item":SITE+'/'},{"@type":"ListItem","position":2,"name":p.h,"item":url}]}]};
@@ -80,7 +80,7 @@ const page = p => {
 <link rel="stylesheet" href="/css/niche.css">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head><body>
-<header class="top"><div class="in pad"><a href="/">BLINK®</a><nav><a href="/#services">Тарифы</a><a href="/#works">Работы</a><a href="/#calc">Расчёт цены</a></nav><a href="tel:+79059520727">+7 905 952-07-27</a></div></header>
+<header class="top"><div class="in pad"><a href="/">BLINK®</a><nav><a href="/#services">Тарифы</a><a href="/#works">Работы</a><a href="/#calc">Расчёт цены</a></nav><a href="tel:+79168899364">+7 916 889-93-64</a></div></header>
 <main>
 <section class="hero pad">
   <p class="crumbs"><a href="/">BLINK</a> / ${esc(p.h)}</p>
@@ -108,7 +108,7 @@ const page = p => {
 <section class="blk pad"><div class="idx"><div class="k">Ещё делаем</div><div class="more">${others}</div></div></section>
 </main>
 <footer class="foot pad"><h2>Давайте обсудим<span class="ast">✳</span></h2>
-  <p class="links"><a href="tel:+79059520727">+7 905 952-07-27</a><a href="https://wa.me/79059520727" target="_blank" rel="noopener">WhatsApp ↗</a><a href="https://t.me/sibir_21" target="_blank" rel="noopener">Telegram ↗</a><a href="https://max.ru/" target="_blank" rel="noopener">MAX ↗</a></p>
+  <p class="links"><a href="tel:+79168899364">+7 916 889-93-64</a><a href="https://wa.me/79168899364" target="_blank" rel="noopener">WhatsApp ↗</a><a href="https://t.me/blink_study" target="_blank" rel="noopener">Telegram ↗</a><a href="https://max.ru/" target="_blank" rel="noopener">MAX ↗</a></p>
   <p class="legal">© 2026 BLINK® · сайты и боты для бизнеса · <a href="/">блинк.site</a></p></footer>
 <a class="fab" href="${WA('Хочу: '+p.h.toLowerCase()+'. Можно бесплатное демо?')}" target="_blank" rel="noopener">Написать в WhatsApp ↗</a>
 </body></html>
