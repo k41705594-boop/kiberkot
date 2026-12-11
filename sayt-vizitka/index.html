@@ -530,7 +530,7 @@ function lead(form,fields,label){
   let done=false;
   const fin=()=>{if(done)return;done=true;goal('lead');body.style.display='none';ok.style.display='block';form.reset();sb.disabled=false;bt.textContent=bl;if(!form.closest('dialog'))ok.scrollIntoView({block:'center'})};
   setTimeout(fin,3500);
-  deliver(p).then(fin,()=>{fin();goal('lead_fallback');msg.textContent='Связь сейчас нестабильна, и заявка может дойти с задержкой. Чтобы мы точно её получили — нажмите кнопку ниже или позвоните: +7 916 889-93-64.';wa.className='btn hot';});
+  deliver(p).then(fin,()=>{fin();goal('fallback_shown');msg.textContent='Связь сейчас нестабильна, и заявка может дойти с задержкой. Чтобы мы точно её получили — нажмите кнопку ниже или позвоните: +7 916 889-93-64.';wa.className='btn hot';});
   return true;
 }
 const fresh=form=>{form.querySelector('.fb').style.display='';form.querySelector('.ok').style.display='none'};
