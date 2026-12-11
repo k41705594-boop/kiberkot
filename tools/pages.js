@@ -1,121 +1,200 @@
-// Generates SEO landing pages per niche + sitemap.xml. Run: node tools/pages.js
+// Собирает страницы ниш, /privacy/ и sitemap.xml из блоков главной (index.html).
+// Стили, шапка, «Как работаем», отзывы, форма, квиз и скрипт берутся из index.html
+// по меткам <!--[name]-->…<!--[/name]-->, поэтому после правок главной запустите:
+//   node tools/pages.js
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), SITE = 'https://xn--90aogcl.site';
-const WA = t => 'https://wa.me/79168899364?text=' + encodeURIComponent('Здравствуйте! ' + t);
+const SRC = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+const blk = n => { const m = SRC.match(new RegExp('<!--\\[' + n + '\\]-->([\\s\\S]*?)<!--\\[/' + n + '\\]-->')); if (!m) throw new Error('нет блока ' + n); return m[1].trim(); };
+const B = Object.fromEntries(['fonts', 'css', 'metrika', 'nav', 'reviews', 'process', 'final', 'fx'].map(n => [n, blk(n)]));
+B.nav = B.nav.replace('href="#top"', 'href="/"').replace('href="#prices"', 'href="/#prices"');
+
+const W = {
+  refresh: ['https://rsspa.ru/', 'refresh-space.jpg', 'Refresh space', 'Массажный салон · онлайн-запись', 'rsspa.ru'],
+  hobbes: ['https://k41705594-boop.github.io/hobbes-barbershop/', 'hobbes-barbershop.jpg', 'Hobbes', 'Барбершоп · запись к барберу', 'hobbes — барбершоп'],
+  aiza: ['https://xn--80aauh.site/', 'aiza-atelier.jpg', 'Айза', 'Ателье', 'айза.site'],
+  podk: ['https://k41705594-boop.github.io/podkabluchnik/', 'podkabluchnik.jpg', 'Подкаблучник', 'Ремонт обуви', 'подкаблучник'],
+  pudra: ['https://k41705594-boop.github.io/pudra-cakes/', 'pudra-cakes.jpg', 'ПУДРА', 'Кондитерская', 'пудра'],
+  chuy: ['https://k41705594-boop.github.io/masterskaya-chuykova/', 'masterskaya-chuykova.jpg', 'Мастерская на Чуйкова', 'Ателье, обувь, ключи', 'на чуйкова'],
+};
 
 const P = [
- {slug:'sayt-dlya-salona-krasoty', h:'Сайт для салона красоты', q:'сайт для салона красоты',
-  lead:'Онлайн-запись к мастеру, прайс, фото работ и отзывы с Карт. Клиентки записываются сами — даже ночью.',
-  items:['Онлайн-запись к мастеру и на услугу','Прайс по категориям: волосы, ногти, брови','Портфолио работ каждого мастера','Отзывы с Яндекс.Карт','Акции и сертификаты','Кнопки WhatsApp и Telegram'],
-  price:'10 000', term:'3–5 дней',
-  faq:[['Можно ли записываться к конкретному мастеру?','Да: клиент выбирает мастера, услугу и свободное время, а вам приходит уведомление.'],['Как менять цены?','Покажем за 10 минут, или напишите нам — поменяем в тот же день.']]},
- {slug:'sayt-dlya-barbershopa', h:'Сайт для барбершопа', q:'сайт для барбершопа',
+ {slug:'sayt-dlya-salona-krasoty', h:'Сайт для салона красоты', q:'сайт для салона красоты', svc:'Сайт с записью',
+  lead:'Онлайн-запись к мастеру, прайс, фото работ и отзывы. Клиентки записываются сами — даже ночью.',
+  items:['Онлайн-запись к мастеру и на услугу','Прайс по категориям: волосы, ногти, брови','Портфолио работ каждого мастера','Отзывы клиентов','Акции и сертификаты','Кнопки WhatsApp и Telegram'],
+  price:'10 000', note:'лендинг · с онлайн-записью — от 20 000 ₽', term:'3–5 дней', works:['refresh','hobbes','aiza'],
+  faq:[['Можно ли записываться к конкретному мастеру?','Да: клиент выбирает мастера, услугу и свободное время, а вам приходит уведомление.'],['Как менять цены?','Покажем, как это сделать, или напишите нам — поменяем сами. Первые 30 дней после запуска правки бесплатны.']]},
+ {slug:'sayt-dlya-barbershopa', h:'Сайт для барбершопа', q:'сайт для барбершопа', svc:'Сайт с записью',
   lead:'Стильный сайт с записью к барберу, ценами и фото стрижек. Без шаблонов — под характер вашего места.',
-  items:['Запись к барберу на время','Цены: стрижка, борода, комплекс','Фото стрижек и интерьера','Карточки барберов','Отзывы с Карт','Кнопка «Позвонить» и маршрут'],
-  price:'10 000', term:'3–5 дней',
-  faq:[['Подойдёт, если барберов несколько?','Да, у каждого своё расписание и свои фото работ.'],['Можно связать с ботом в Telegram?','Да, бот для записи — от 5 000 ₽, работает вместе с сайтом.']]},
- {slug:'sayt-dlya-manikyura', h:'Сайт для мастера маникюра', q:'сайт для мастера маникюра',
+  items:['Запись к барберу на время','Цены: стрижка, борода, комплекс','Фото стрижек и интерьера','Карточки барберов','Отзывы гостей','Кнопка «Позвонить» и маршрут'],
+  price:'10 000', note:'лендинг · с записью к барберу — от 20 000 ₽', term:'3–5 дней', works:['hobbes','refresh','podk'],
+  faq:[['Подойдёт, если барберов несколько?','Да, у каждого свои услуги, расписание и фото работ.'],['Можно связать с ботом в Telegram?','Да, бот для записи — от 5 000 ₽, работает вместе с сайтом.']]},
+ {slug:'sayt-dlya-manikyura', h:'Сайт для мастера маникюра', q:'сайт для мастера маникюра', svc:'Лендинг',
   lead:'Личная страница мастера: прайс, работы, отзывы и запись. Удобнее, чем переписка в директе.',
-  items:['Запись на свободное окошко','Прайс: маникюр, педикюр, дизайн','Галерея работ','Отзывы клиенток','Адрес и как добраться','Напоминание о записи'],
-  price:'7 000', term:'2–3 дня',
-  faq:[['Мне нужен целый сайт?','Часто хватает лендинга — одной страницы за 7 000 ₽. Подскажем на демо.'],['Можно взять фото из Instagram?','Да, просто пришлите ссылку — перенесём сами.']]},
- {slug:'sayt-dlya-avtoservisa', h:'Сайт для автосервиса', q:'сайт для автосервиса',
-  lead:'Услуги и цены, запись на ремонт, заявка с фото поломки. Клиент сразу понимает, сколько стоит и когда приехать.',
-  items:['Запись на ремонт и ТО','Цены по видам работ','Заявка с фото поломки','Расчёт примерной стоимости','Отзывы с Карт','Маршрут и часы работы'],
-  price:'10 000', term:'3–5 дней',
-  faq:[['Можно принимать заявки с фото?','Да, клиент прикрепляет фото, заявка приходит вам в WhatsApp или Telegram.'],['Найдут ли нас в поиске?','Настраиваем страницы под запросы «автосервис + район» и добавляем на Карты.']]},
- {slug:'sayt-dlya-remonta-obuvi', h:'Сайт для мастерской по ремонту обуви', q:'сайт для ремонта обуви',
-  lead:'Цены на ремонт, фото «до и после», заявка с фото. Наш первый проект — именно такая мастерская.',
-  items:['Прайс по видам ремонта','Фото «до / после»','Заявка с фото обуви','Сроки ремонта','Изготовление ключей и другие услуги','Адрес и часы работы'],
-  price:'10 000', term:'3–5 дней',
-  faq:[['Есть пример?','Да — «Подкаблучник» и «На Чуйкова» в разделе работ ниже, откройте с телефона.'],['Сколько стоит поддержка?','От 500 ₽ в месяц: меняем цены и чиним, если что-то сломалось.']]},
- {slug:'sayt-dlya-konditerskoy', h:'Сайт для кондитерской', q:'сайт для кондитерской',
-  lead:'Каталог тортов и десертов с ценами, заказ в один клик, доставка. Заказы — сразу в мессенджер.',
-  items:['Каталог с фото и ценами','Корзина и заказ','Торты на заказ: начинки, вес, дата','Доставка и самовывоз','Заказы сразу в Telegram','Отзывы покупателей'],
-  price:'20 000', term:'5–10 дней',
-  faq:[['Если товаров мало?','Начните с сайта за 10 000 ₽ — каталог добавим позже.'],['Можно бота вместо сайта?','Да, бот-каталог — от 7 000 ₽: витрина и заказ прямо в Telegram.']]},
- {slug:'sayt-dlya-massazhista', h:'Сайт для массажиста', q:'сайт для массажиста',
+  items:['Запись на свободное окошко','Прайс: маникюр, педикюр, дизайн','Галерея работ','Отзывы клиенток','Адрес и как добраться','Кнопки мессенджеров'],
+  price:'10 000', note:'лендинг · с онлайн-записью — от 20 000 ₽', term:'2–3 дня', works:['refresh','hobbes','aiza'],
+  faq:[['Мне нужен целый сайт?','Часто хватает лендинга — одной страницы от 10 000 ₽. Подскажем, когда покажем демо.'],['Можно взять фото из соцсетей?','Да, просто пришлите ссылку или сами фото — перенесём.']]},
+ {slug:'sayt-dlya-avtoservisa', h:'Сайт для автосервиса', q:'сайт для автосервиса', svc:'Сайт для бизнеса',
+  lead:'Услуги и цены, запись на ремонт, заявка с описанием поломки. Клиент сразу понимает, сколько стоит и когда приехать.',
+  items:['Запись на ремонт и ТО','Цены по видам работ','Заявка с описанием поломки','Фото бокса и работ','Отзывы клиентов','Маршрут и часы работы'],
+  price:'10 000', note:'лендинг · сайт из нескольких разделов — от 15 000 ₽', term:'3–5 дней', works:['podk','chuy','hobbes'],
+  faq:[['Куда приходят заявки?','Сразу вам на почту; в заявке — имя, телефон и что случилось с машиной.'],['Найдут ли нас в поиске?','Настраиваем заголовки, описания и разметку под запросы вроде «автосервис + район». Первое место никто честно не гарантирует, но основу закладываем сразу.']]},
+ {slug:'sayt-dlya-remonta-obuvi', h:'Сайт для мастерской по ремонту обуви', q:'сайт для ремонта обуви', svc:'Сайт для бизнеса',
+  lead:'Цены на ремонт, фото «до и после», заявка на оценку. Такие мастерские мы уже делали — посмотрите примеры ниже.',
+  items:['Прайс по видам ремонта','Фото «до / после»','Заявка на оценку ремонта','Сроки ремонта','Ключи и другие услуги','Адрес и часы работы'],
+  price:'10 000', note:'лендинг · сайт из нескольких разделов — от 15 000 ₽', term:'3–5 дней', works:['podk','chuy','aiza'],
+  faq:[['Есть пример?','Да — «Подкаблучник» и «Мастерская на Чуйкова» в разделе работ, откройте с телефона.'],['А если после запуска что-то сломается?','Если по нашей вине — исправим бесплатно в любой момент. Первые 30 дней бесплатно меняем тексты, цены и фото.']]},
+ {slug:'sayt-dlya-konditerskoy', h:'Сайт для кондитерской', q:'сайт для кондитерской', svc:'Каталог или магазин',
+  lead:'Каталог тортов и десертов с ценами, заказ в пару касаний, доставка и самовывоз.',
+  items:['Каталог с фото и ценами','Торты на заказ: начинки, вес, дата','Заявка или корзина с оплатой','Доставка и самовывоз','Уведомления о заказах','Отзывы покупателей'],
+  price:'10 000', note:'лендинг · каталог — от 25 000 ₽ · магазин с оплатой — от 30 000 ₽', term:'от 3 дней', works:['pudra','refresh','hobbes'],
+  faq:[['Если товаров мало?','Начните с лендинга от 10 000 ₽ — каталог можно добавить позже.'],['Смогу ли я сама менять цены и позиции?','Да, для каталогов и магазинов делаем простую панель управления.']]},
+ {slug:'sayt-dlya-massazhista', h:'Сайт для массажиста', q:'сайт для массажиста', svc:'Сайт с записью',
   lead:'Виды массажа, цены, абонементы и онлайн-запись. Сайт, которому доверяют с первого экрана.',
   items:['Виды массажа и длительность','Цены и абонементы','Онлайн-запись','Сертификаты и образование','Отзывы клиентов','Подарочные сертификаты'],
-  price:'7 000', term:'2–3 дня',
-  faq:[['Работаю на дому — подойдёт?','Да, укажем район и как добраться, а точный адрес — после записи.'],['Можно продавать сертификаты?','Да, с оплатой или по заявке в мессенджер.']]},
- {slug:'bot-dlya-zapisi-klientov', h:'Бот для записи клиентов в Telegram', q:'бот для записи клиентов',
-  lead:'Клиент сам выбирает услугу, мастера и время, бот напоминает о визите. Вы больше не переписываетесь часами.',
-  items:['Выбор услуги, мастера и времени','Напоминание за 2 часа','Перенос и отмена записи','Уведомления вам о каждой записи','Ответы на частые вопросы','Работает 24/7'],
-  price:'5 000', term:'2–4 дня',
-  faq:[['Нужен ли сайт?','Нет, бот работает сам. Но вместе с сайтом записей больше.'],['Сложно ли пользоваться?','Нет: клиент нажимает кнопки, вы видите записи в Telegram.']]},
- {slug:'zakazat-lending', h:'Заказать лендинг недорого', q:'заказать лендинг',
-  lead:'Одна продающая страница под услугу или акцию за 2–3 дня. Текст, дизайн и заявки в мессенджер — под ключ.',
-  items:['Продающий текст — пишем сами','Дизайн без шаблонов','Удобно с телефона','Заявки в WhatsApp и Telegram','Быстрая загрузка','Подключение домена'],
-  price:'7 000', term:'2–3 дня',
-  faq:[['Чем лендинг отличается от сайта?','Лендинг — одна страница под одну задачу. Сайт — несколько разделов.'],['Можно потом расширить?','Да, лендинг легко превратить в полный сайт.']]},
- {slug:'sayt-vizitka', h:'Сайт-визитка для бизнеса', q:'сайт-визитка',
+  price:'10 000', note:'лендинг · с онлайн-записью — от 20 000 ₽', term:'2–5 дней', works:['refresh','hobbes','aiza'],
+  faq:[['Работаю на дому — подойдёт?','Да, укажем район и как добраться, а точный адрес — после записи.'],['Есть пример?','Да — сайт массажного салона Refresh space (rsspa.ru) в разделе работ.']]},
+ {slug:'bot-dlya-zapisi-klientov', h:'Бот для записи клиентов в Telegram', q:'бот для записи клиентов', svc:'Telegram-бот',
+  lead:'Клиент сам выбирает услугу и время, бот напоминает о визите. Вы больше не переписываетесь часами.',
+  items:['Выбор услуги, мастера и времени','Напоминание о визите','Перенос и отмена записи','Уведомления вам о каждой записи','Ответы на частые вопросы','Работает круглосуточно'],
+  price:'5 000', note:'бот · вместе с сайтом записей больше', term:'2–4 дня', works:['refresh','hobbes','podk'],
+  faq:[['Нужен ли сайт?','Нет, бот работает сам. Но вместе с сайтом клиентам проще вас найти.'],['Сложно ли пользоваться?','Нет: клиент нажимает кнопки, вы видите записи в Telegram.']]},
+ {slug:'zakazat-lending', h:'Заказать лендинг для бизнеса', q:'заказать лендинг', svc:'Лендинг',
+  lead:'Одна продающая страница под услугу или акцию за 2–3 дня. Текст, дизайн и форма заявки — под ключ.',
+  items:['Продающий текст — пишем сами','Дизайн без шаблонов','Удобно с телефона','Форма заявки — сразу вам на почту','Быстрая загрузка','Подключение домена'],
+  price:'10 000', note:'лендинг под ключ', term:'2–3 дня', works:['aiza','podk','refresh'],
+  faq:[['Чем лендинг отличается от сайта?','Лендинг — одна страница под одну задачу. Сайт — несколько разделов.'],['Можно потом расширить?','Да, лендинг можно превратить в полный сайт — доплачиваете только разницу в работе.']]},
+ {slug:'sayt-vizitka', h:'Сайт-визитка для бизнеса', q:'сайт-визитка', svc:'Лендинг',
   lead:'Кто вы, что делаете, сколько стоит и как связаться — на одной красивой странице. Чтобы клиенту было куда прислать ссылку.',
   items:['О вас и ваших услугах','Цены','Фото работ','Контакты и карта','Кнопки мессенджеров','Ваш домен'],
-  price:'7 000', term:'2–3 дня',
-  faq:[['Сколько стоит домен?','Обычно 200–900 ₽ в год, поможем выбрать и подключить.'],['Есть ли ежемесячная плата?','Нет, сайт оплачивается один раз. Поддержка — по желанию.']]},
+  price:'10 000', note:'одна страница · несколько разделов — от 15 000 ₽', term:'2–3 дня', works:['aiza','chuy','podk'],
+  faq:[['Сколько стоит домен?','Примерно 500–900 ₽ в год, поможем выбрать и подключить. Домен оформляется на вас.'],['Есть ли ежемесячная плата?','Нет. Сайт оплачивается один раз, хостинг бесплатный.']]},
 ];
 
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
-const page = p => {
-  const url = `${SITE}/${p.slug}/`, title = `${p.h} — от ${p.price} ₽ за ${p.term} | BLINK`;
-  const desc = `${p.h} под ключ: ${p.lead.split('.')[0].toLowerCase()}. От ${p.price} ₽, ${p.term}. Демо бесплатно — платите, когда понравилось.`;
-  const ld = {"@context":"https://schema.org","@graph":[
-    {"@type":"Service","name":p.h,"serviceType":p.q,"url":url,"areaServed":"RU","provider":{"@type":"Organization","name":"BLINK","url":SITE+'/',"telephone":"+79168899364"},
-     "offers":{"@type":"Offer","price":p.price.replace(/\s/g,''),"priceCurrency":"RUB"}},
-    {"@type":"FAQPage","mainEntity":p.faq.map(([q,a])=>({"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}}))},
-    {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BLINK","item":SITE+'/'},{"@type":"ListItem","position":2,"name":p.h,"item":url}]}]};
-  const others = P.filter(o=>o!==p).map(o=>`<a href="/${o.slug}/">${o.h}</a>`).join('');
-  return `<!doctype html>
-<html lang="ru"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+const head = (title, desc, url, ld) => `<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${SITE}/img/og.png"><meta property="og:url" content="${url}"><meta property="og:type" content="website">
-<meta name="theme-color" content="#0a0a0a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-size='24' text-anchor='middle' fill='%23ff2d1a'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oranienbaum&family=Inter+Tight:wght@400;500&display=swap">
-<link rel="stylesheet" href="/css/niche.css">
-<script type="application/ld+json">${JSON.stringify(ld)}</script>
-</head><body>
-<header class="top"><div class="in pad"><a href="/">BLINK®</a><nav><a href="/#services">Тарифы</a><a href="/#works">Работы</a><a href="/#calc">Расчёт цены</a></nav><a href="tel:+79168899364">+7 916 889-93-64</a></div></header>
-<main>
-<section class="hero pad">
-  <p class="crumbs"><a href="/">BLINK</a> / ${esc(p.h)}</p>
-  <h1>${esc(p.h)}<span class="ast">✳</span></h1>
-  <div class="hrow"><p class="lead">${esc(p.lead)}</p>
-  <div class="cta"><div class="pr"><small>от</small>${p.price}<i>₽</i></div><span>${p.term} · демо бесплатно</span>
-  <a class="go" href="${WA('Хочу: '+p.h.toLowerCase()+'. Можно бесплатное демо?')}" target="_blank" rel="noopener">Получить демо бесплатно →</a></div></div>
+<meta property="og:image" content="${SITE}/img/og.png"><meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta property="og:site_name" content="BLINK">
+<meta name="theme-color" content="#0b0a09">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="512x512" href="/img/icon-512.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>\n` : ''}${B.fonts}
+${B.css}
+${B.metrika}
+</head>
+<body id="top">
+`;
+const shot = (k, hero) => { const w = W[k]; return `<div class="shot${hero ? ' s1' : ''}"><div class="tb"><i></i><i></i><i></i><span>${w[4]}</span></div><img src="/img/${w[1]}" width="1200" height="750" alt="${hero ? '' : 'Сайт: ' + esc(w[2])}"${hero ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}></div>`; };
+
+const page = p => {
+  const url = `${SITE}/${p.slug}/`, title = `${p.h} — от ${p.price} ₽, оплата после приёмки | BLINK`;
+  const desc = `${p.h} под ключ: ${p.lead.split('.')[0].toLowerCase()}. От ${p.price} ₽, срок ${p.term}. Сначала бесплатное демо — оплата только после приёмки.`;
+  const COMMON = [['Правда без предоплаты?', 'Да. Мы бесплатно собираем демо вашего сайта и присылаем ссылку. Понравилось — доводим до запуска, и вы платите после приёмки. Не понравилось — вы ничего не должны.'], ['Вы работаете только в Москве?', 'Мы в Москве, но работаем онлайн с любым городом: созвон, демо по ссылке, запуск — всё удалённо.']];
+  const faq = [...p.faq, ...COMMON];
+  const ld = {"@context":"https://schema.org","@graph":[
+    {"@type":"Service","name":p.h,"serviceType":p.q,"url":url,"areaServed":"RU","provider":{"@type":"Organization","name":"BLINK","url":SITE+'/',"telephone":"+79168899364"},
+     "offers":{"@type":"Offer","price":p.price.replace(/\s/g,''),"priceCurrency":"RUB"}},
+    {"@type":"FAQPage","mainEntity":faq.map(([q,a])=>({"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}}))},
+    {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BLINK","item":SITE+'/'},{"@type":"ListItem","position":2,"name":p.h,"item":url}]}]};
+  return head(title, desc, url, ld) + `
+${B.nav}
+
+<section class="hero nh dark sec">
+  <div class="wrap g">
+    <div>
+      <p class="crumb"><a href="/">BLINK</a> / ${esc(p.h)}</p>
+      <h1>${esc(p.h)} — <span class="red">оплата после приёмки</span></h1>
+      <p class="sub">${esc(p.lead)} Сначала бесплатно собираем демо вашего сайта — платите, только если понравилось.</p>
+      <div class="pb"><b><small>от</small>${p.price} ₽</b><span>${esc(p.note)} · срок ${p.term}</span></div>
+      <div class="cta">
+        <a class="btn hot" href="#order" data-svc="${p.svc}">Получить демо бесплатно <span class="ar">→</span></a>
+        <a class="btn gh" href="#quiz">Рассчитать стоимость за 1 минуту</a>
+      </div>
+      <p class="mic">Без предоплаты · цена и срок фиксируются до старта · на связи ежедневно 9:00–22:00</p>
+    </div>
+    <div class="vis" aria-hidden="true">
+      <div class="chk"><b>Счёт BLINK</b><div><span>Демо сайта</span><span>0 ₽</span></div><div><span>Предоплата</span><span>0 ₽</span></div><div><span>Правки до запуска</span><span>0 ₽</span></div><div class="t"><span>Оплата</span><span>после приёмки</span></div></div>
+      ${shot(p.works[0], true)}
+    </div>
+  </div>
+  <div class="wrap"><div class="facts">
+    <div><b>0 ₽</b><span>предоплаты: платите только за принятый сайт</span></div>
+    <div><b>${p.term}</b><span>от первого разговора до запуска</span></div>
+    <div><b>от ${p.price} ₽</b><span>цена фиксируется до старта и не растёт</span></div>
+    <div><b>Всё ваше</b><span>сайт, домен и доступы оформлены на вас</span></div>
+  </div></div>
 </section>
-<section class="blk pad"><div class="idx"><div class="k">Что будет на сайте <small>(${p.items.length})</small></div>
-  <ol class="items">${p.items.map((t,i)=>`<li><i>0${i+1}</i>${esc(t)}</li>`).join('')}</ol></div></section>
-<section class="blk pad"><div class="idx"><div class="k">Как работаем <small>(3)</small></div><div class="rows">
-  <div class="r1"><b><i class="n">(1)</i> Знакомство</b><span>Рассказываете об услугах, ценах и графике</span><em>15 минут</em></div>
-  <div class="r1"><b><i class="n">(2)</i> Бесплатное демо</b><span>Собираем сайт с вашими данными и показываем вживую</span><em>1–2 дня</em></div>
-  <div class="r1"><b><i class="n">(3)</i> Оплата и запуск</b><span>Понравилось — оплачиваете, подключаем домен и запускаем</span><em>1–3 дня</em></div>
-</div></div></section>
-<section class="blk pad"><div class="idx"><div class="k">Работы <small>(3)</small></div><div class="works">
-  <a href="https://k41705594-boop.github.io/podkabluchnik/" target="_blank" rel="noopener"><img src="/img/podkabluchnik.jpg" alt="Сайт мастерской «Подкаблучник»" loading="lazy"><span>Подкаблучник</span></a>
-  <a href="https://k41705594-boop.github.io/masterskaya-chuykova/" target="_blank" rel="noopener"><img src="/img/masterskaya-chuykova.jpg" alt="Сайт мастерской «На Чуйкова»" loading="lazy"><span>На Чуйкова</span></a>
-  <a href="https://k41705594-boop.github.io/mira-beauty/" target="_blank" rel="noopener"><img src="/img/mira-beauty.jpg" alt="Сайт студии красоты MIRA" loading="lazy"><span>Студия MIRA</span></a>
-</div></div></section>
-<section class="blk pad"><div class="idx"><div class="k">Вопросы <small>(${p.faq.length + 1})</small></div><div class="rows">
-  ${p.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n  ')}
-  <details><summary>Что если не понравится?</summary><p>Демо бесплатное. Не понравилось — ничего не платите. Работаем онлайн с любым городом России.</p></details>
-</div></div></section>
-<section class="blk pad"><div class="idx"><div class="k">Ещё делаем</div><div class="more">${others}</div></div></section>
-</main>
-<footer class="foot pad"><h2>Давайте обсудим<span class="ast">✳</span></h2>
-  <p class="links"><a href="tel:+79168899364">+7 916 889-93-64</a><a href="https://wa.me/79168899364" target="_blank" rel="noopener">WhatsApp ↗</a><a href="https://t.me/blink_studi" target="_blank" rel="noopener">Telegram ↗</a><a href="https://max.ru/" target="_blank" rel="noopener">MAX ↗</a></p>
-  <p class="legal">© 2026 BLINK® · сайты и боты для бизнеса · <a href="/">блинк.site</a></p></footer>
-<a class="fab" href="${WA('Хочу: '+p.h.toLowerCase()+'. Можно бесплатное демо?')}" target="_blank" rel="noopener">Написать в WhatsApp ↗</a>
-</body></html>
+
+<section class="sec paper">
+  <div class="wrap">
+    <div class="hd rv"><div><span class="eb">Что будет</span><h2 class="h2">Что получит ваш клиент</h2></div><p>Собираем под ваш бизнес: что-то уберём, что-то добавим — обсудим за 15 минут.</p></div>
+    <ol class="its rv">${p.items.map(t => `<li>${esc(t)}</li>`).join('')}</ol>
+  </div>
+</section>
+
+<section class="sec dark" id="works">
+  <div class="wrap">
+    <div class="hd rv"><div><span class="eb">Работы</span><h2 class="h2">Живые сайты, а&nbsp;не картинки в&nbsp;портфолио</h2></div><p>Откройте любой с телефона — ваш будет работать так же.</p></div>
+    <div class="wks n3">
+      ${p.works.map(k => { const w = W[k]; return `<a class="wk rv" href="${w[0]}" target="_blank" rel="noopener">${shot(k)}<div class="cp"><div><b>${w[2]}</b><small>${w[3]}</small></div><span class="go">→</span></div></a>`; }).join('\n      ')}
+    </div>
+    ${B.reviews}
+  </div>
+</section>
+
+${B.process}
+
+<section class="sec paper" id="faq" style="padding-top:0">
+  <div class="wrap fq">
+    <div class="l rv"><span class="eb">Вопросы</span><h2 class="h2">Частые вопросы</h2><p>Не нашли свой? Напишите — ответим ежедневно с 9:00 до 22:00.</p><a class="btn blk sm" href="https://wa.me/79168899364" target="_blank" rel="noopener">Спросить в WhatsApp</a></div>
+    <div class="rv">
+      ${faq.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n      ')}
+    </div>
+  </div>
+</section>
+
+${B.final}
+
+${B.fx}
+</body>
+</html>
 `;
 };
 
+const privacy = () => head('Политика конфиденциальности | BLINK', 'Как студия BLINK обрабатывает контактные данные из заявок на сайте.', SITE + '/privacy/', null) + `
+${B.nav}
+<section class="sec paper" style="padding-top:140px">
+  <div class="wrap doc">
+    <h1>Политика конфиденциальности</h1>
+    <p>Студия BLINK (далее — «мы») уважает вашу приватность. Здесь коротко о том, какие данные мы получаем через сайт блинк.site и что с ними делаем.</p>
+    <h2>Какие данные мы получаем</h2>
+    <ul><li>Имя и номер телефона, которые вы указываете в форме заявки или расчёта стоимости.</li><li>Удобный способ связи и то, что вы сами написали о своём бизнесе.</li><li>Источник перехода на сайт (например, рекламное объявление) и обезличенную статистику посещений, которую собирает Яндекс Метрика с помощью файлов cookie.</li></ul>
+    <h2>Зачем</h2>
+    <p>Только чтобы связаться с вами по заявке, рассчитать стоимость и сделать сайт. Мы не рассылаем рекламу и не передаём ваши контакты третьим лицам, кроме сервисов, которые технически доставляют заявку нам на почту (FormSubmit) и считают статистику (Яндекс Метрика).</p>
+    <h2>Сколько храним</h2>
+    <p>Пока идёт работа по заявке и проекту. По вашей просьбе удалим данные раньше.</p>
+    <h2>Ваши права</h2>
+    <p>Вы можете в любой момент попросить уточнить или удалить свои данные и отозвать согласие на их обработку — напишите или позвоните нам.</p>
+    <h2>Контакты</h2>
+    <p>Студия BLINK, Москва. Телефон и WhatsApp: <a href="tel:+79168899364">+7 916 889-93-64</a>, Telegram: <a href="https://t.me/blink_studi" target="_blank" rel="noopener">@blink_studi</a>.</p>
+    <p style="margin-top:40px"><a class="btn blk sm" href="/" style="text-decoration:none">← На главную</a></p>
+  </div>
+</section>
+${B.final}
+
+${B.fx}
+</body>
+</html>
+`;
+
 for (const p of P) { const d = path.join(ROOT, p.slug); fs.mkdirSync(d, {recursive:true}); fs.writeFileSync(path.join(d,'index.html'), page(p)); }
+fs.mkdirSync(path.join(ROOT, 'privacy'), {recursive:true}); fs.writeFileSync(path.join(ROOT, 'privacy', 'index.html'), privacy());
 const today = new Date().toISOString().slice(0,10);
 fs.writeFileSync(path.join(ROOT,'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -124,4 +203,4 @@ ${P.map(p=>`  <url><loc>${SITE}/${p.slug}/</loc><lastmod>${today}</lastmod><prio
 </urlset>
 `);
 fs.writeFileSync(path.join(ROOT,'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /tools/\n\nSitemap: ${SITE}/sitemap.xml\n`);
-console.log('pages:', P.map(p=>p.slug).join(', '));
+console.log('pages:', P.map(p=>p.slug).join(', '), '+ privacy');
