@@ -71,7 +71,7 @@ function set(){document.documentElement.style.setProperty('--p',C[c][1]);$('#cn'
 
 # ───────── калькулятор услуг
 CALC='''const P=%s;const T=new Set(%s);const f=n=>n.toLocaleString('ru-RU')+' ₽';P.forEach(([n,p],i)=>{const l=document.createElement('label');l.className='it';l.innerHTML=`<input type="checkbox" ${T.has(i)?'checked':''}><span>${n}</span><b>${f(p)}</b>`;l.firstChild.onchange=e=>{e.target.checked?T.add(i):T.delete(i);sum()};$('#ls').append(l)});
-function sum(){const s=[...T].reduce((a,i)=>a+P[i][1],0);$('#sm').textContent=f(s);$('#go').disabled=!T.size;$('#go').style.opacity=T.size?1:.45}sum();$('#go').onclick=()=>ask('Новая запись: '+[...T].map(i=>P[i][0].toLowerCase()).join(', ')+'. Сумма от '+$('#sm').textContent+'. Имя, телефон и удобное время клиента.');'''
+function sum(){const s=[...T].reduce((a,i)=>a+P[i][1],0);$('#sm').textContent=f(s);$('#go').disabled=!T.size;$('#go').style.opacity=T.size?1:.45}sum();$('#go').onclick=()=>ask('Новая запись: '+[...T].map(i=>P[i][0][0].toLowerCase()+P[i][0].slice(1)).join(', ')+'. Сумма от '+$('#sm').textContent+'. Имя, телефон и удобное время клиента.');'''
 CSSC='''.it{display:grid;grid-template-columns:28px 1fr auto;gap:14px;align-items:center;padding:15px 0;border-bottom:1px solid var(--ln);cursor:pointer;font-size:18px;line-height:1.3}.it input{width:24px;height:24px;accent-color:var(--ac)}.it b{white-space:nowrap;font-variant-numeric:tabular-nums}.tot{display:flex;justify-content:space-between;align-items:baseline;padding:22px 0;font-weight:700;font-size:20px}.tot output{font-family:var(--hd);font-size:42px;white-space:nowrap}'''
 
 # ───────── Vag-turbo

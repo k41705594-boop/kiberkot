@@ -1,0 +1,49 @@
+# Сама страница «Примерка». Запуск: python primerka/_page.py (после _build.py)
+import pathlib,re
+R=pathlib.Path(__file__).parent;S=(R.parent/'index.html').read_text(encoding='utf8')
+grab=lambda a,b:S[S.index(a):S.index(b,S.index(a))]
+METR=re.search(r"<script>document\.documentElement.*?</script>",S,re.S).group(0)
+LEAD=grab('const FS_EMAIL','const fmt')+grab('const goal=','const fresh=')
+N=[('nogti','Ногти'),('resnicy','Ресницы и брови'),('auto','Автосервис'),('moyka','Автомойка'),('torty','Торты'),('mebel','Мебель'),('atelie','Ателье'),('obuv','Ремонт обуви'),('dombyta','Дом быта'),('telefon','Ремонт телефонов'),('chistka','Химчистка'),('klining','Уборка'),('santehnik','Сантехник'),('drugoe','Другое дело')]
+chips=''.join(f'<label><input type="radio" name="d" value="{k}"{" checked" if k=="nogti" else ""}><span>{t}</span></label>' for k,t in N)
+T='Примерьте сайт на свой бизнес за минуту'
+DSC='Напишите название, выберите своё дело и сразу увидите готовый пример сайта. Бесплатно и без регистрации.'
+doc=f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{T} | BLINK</title><meta name="description" content="{DSC}"><link rel="canonical" href="https://xn--90aogcl.site/primerka/"><meta property="og:title" content="{T}"><meta property="og:description" content="{DSC}"><meta property="og:image" content="https://xn--90aogcl.site/primerka/og/main.jpg"><meta property="og:url" content="https://xn--90aogcl.site/primerka/"><meta name="theme-color" content="#0b0a09"><link rel="icon" href="/favicon.ico"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Oranienbaum&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">{METR}
+<style>:root{{--ink:#0b0a09;--cream:#f3ede3;--mut:rgba(243,237,227,.72);--ln:rgba(243,237,227,.2);--red:#ff3b24}}*{{box-sizing:border-box;margin:0}}body{{background:var(--ink);color:var(--cream);font:400 17px/1.5 Onest,system-ui,sans-serif;-webkit-text-size-adjust:100%}}a{{color:inherit}}button,input{{font:inherit;color:inherit}}:focus-visible{{outline:3px solid var(--red);outline-offset:3px}}
+h1,h2{{font:400 clamp(38px,4.1vw,64px)/1.02 Oranienbaum,"Times New Roman",serif;text-wrap:balance}}.red{{color:var(--red)}}
+.f,.chw,.pn{{min-width:0;max-width:100%}}.app{{display:grid;grid-template-columns:minmax(380px,480px) 1fr;min-height:100vh}}.pn{{padding:24px clamp(18px,2.6vw,44px) 36px;display:flex;flex-direction:column;gap:22px}}.bar{{display:flex;justify-content:space-between;align-items:center}}.lg{{font:400 32px Oranienbaum,serif;text-decoration:none}}.lg i{{color:var(--red);font-style:normal}}.bar a:last-child{{text-decoration:none;font-weight:500}}
+.f>span{{display:block;font-weight:600;margin-bottom:10px}}input[type=text],input[type=tel]{{width:100%;min-height:58px;border:2px solid var(--ln);border-radius:12px;background:#1d1a17;padding:0 18px;font-size:20px}}input::placeholder{{color:rgba(243,237,227,.5)}}input.er{{border-color:var(--red)}}.ch{{display:flex;flex-wrap:wrap;gap:8px}}.ch label{{position:relative}}.ch input{{position:absolute;opacity:0;pointer-events:none}}.ch span{{display:flex;align-items:center;min-height:44px;padding:0 15px;border:1.5px solid var(--ln);border-radius:99px;cursor:pointer;font-weight:500;font-size:16px}}.ch input:checked+span{{background:var(--cream);color:var(--ink);border-color:var(--cream)}}.ch input:focus-visible+span{{outline:3px solid var(--red);outline-offset:2px}}
+.btn{{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;border:0;border-radius:12px;background:var(--red);color:#14110f;font-weight:600;font-size:18px;cursor:pointer;text-decoration:none}}.btn:hover{{filter:brightness(1.08)}}.btn.l{{background:none;border:1.5px solid var(--ln);color:var(--cream)}}.mut{{color:var(--mut);font-size:15px}}
+.st{{background:#1d1a17;padding:20px clamp(12px,2vw,32px);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:14px}}.vw{{display:flex;justify-content:center;gap:8px}}.vw button{{min-height:44px;padding:0 18px;border:0;border-radius:99px;background:none;cursor:pointer;font-weight:500}}.vw button[aria-pressed=true]{{background:rgba(243,237,227,.16)}}.hold{{flex:1;min-height:0;position:relative;display:flex;justify-content:center;align-items:flex-start;overflow:hidden}}.fr{{overflow:hidden;background:#fff;border-radius:14px;position:relative}}.fr iframe{{border:0;display:block;transform-origin:0 0;background:#fff}}
+.lead{{border-top:1px solid var(--ln);padding-top:26px;display:grid;gap:14px;scroll-margin-top:10px}}.lead h2{{font-size:38px}}.fb{{display:grid;gap:14px}}.ok{{display:none}}.ok b{{font:400 34px Oranienbaum,serif}}.ok p{{margin:10px 0 18px}}.hp{{position:absolute;left:-9999px}}.mb{{display:none}}
+@media(max-width:900px){{.app{{display:block}}.st{{position:relative;height:auto;padding:14px}}.hold{{height:min(640px,78vh);flex:none}}.vw{{display:none}}.pn{{padding:16px 18px 24px;gap:18px}}.lead{{padding:30px 18px 110px;border:0}}h1{{font-size:38px}}.mb{{display:flex;width:auto;position:fixed;left:12px;right:12px;bottom:12px;z-index:5}}.chw{{margin:0 -18px;max-width:none;padding:3px 18px;overflow-x:auto;scrollbar-width:none}}.chw .ch{{flex-wrap:nowrap;width:max-content}}}}</style></head><body>
+<div class="app"><div class="pn" id="pn"><div class="bar"><a class="lg" href="/">BLINK<i>✳</i></a><a href="tel:+79168899364">+7 916 889-93-64</a></div>
+<h1>Примерьте сайт <span class="red">на свой бизнес</span></h1>
+<label class="f"><span>Как называется ваше дело?</span><input type="text" id="nm" maxlength="40" placeholder="Например, Студия Анны" autocomplete="organization"></label>
+<div class="f"><span>Чем занимаетесь?</span><div class="chw"><div class="ch" id="ch">{chips}</div></div></div>
+</div>
+<div class="st" id="st"><div class="vw"><button type="button" data-v="d">Компьютер</button><button type="button" data-v="m">Телефон</button></div><div class="hold" id="hold"><div class="fr" id="fr"><iframe id="if" title="Пример вашего сайта"></iframe></div></div></div></div>
+<div id="slot"></div>
+<form class="lead" id="zayavka" novalidate><div class="fb"><h2>Нравится? Сделаем ваш</h2><p class="mut">Поставим ваши фото, цены и тексты. Сначала показываем готовый сайт, платите потом. От 10 000 ₽.</p>
+<input type="text" name="name" autocomplete="name" placeholder="Как вас зовут" aria-label="Как вас зовут"><input type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="Телефон" aria-label="Телефон"><input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn" type="submit"><span class="bt">Хочу такой сайт</span></button><p class="mut">Нажимая кнопку, вы соглашаетесь на <a href="/privacy/" target="_blank">обработку персональных данных</a> для связи по заявке.</p></div>
+<div class="ok"><b>Заявка принята</b><p>Свяжемся с вами в течение 15 минут в рабочее время (9:00–22:00).</p><a class="btn l" href="https://wa.me/79168899364" target="_blank" rel="noopener">Написать в WhatsApp сейчас</a></div>
+<button class="btn l" type="button" id="sh">Скопировать ссылку на мой пример</button></form>
+<a class="btn mb" id="mb" href="#zayavka">Хочу такой сайт</a>
+<script>(()=>{{const $=id=>document.getElementById(id);
+{LEAD}
+const F=$('if'),q=new URLSearchParams(location.search),DN={dict(N)!r};let d=DN[q.get('d')]?q.get('d'):'nogti',v=matchMedia('(max-width:900px)').matches?'m':'d',started=false;$('nm').value=(q.get('n')||'').slice(0,40);document.querySelector('#ch input[value='+d+']').checked=true;
+const nm=()=>$('nm').value.trim()||'Ваше название';
+const put=()=>{{const w=F.contentWindow;try{{w.setName&&w.setName(nm())}}catch(_){{}}}};
+const load=()=>{{F.src='/primerka/'+d+'/?in=1&n='+encodeURIComponent(nm())}};
+const first=()=>{{if(!started){{started=true;goal('primerka_start')}}}};
+function fit(){{const b=$('hold').getBoundingClientRect(),w=v=='d'?1280:390,k=Math.min(b.width/w,1),h=v=='d'?b.height/k:Math.min(b.height/k,matchMedia('(max-width:900px)').matches?9999:800);const kk=v=='m'&&matchMedia('(min-width:901px)').matches?Math.min(b.height/800,1):k,hh=v=='m'&&matchMedia('(min-width:901px)').matches?800:h;F.style.width=w+'px';F.style.height=hh+'px';F.style.transform='scale('+kk+')';$('fr').style.width=w*kk+'px';$('fr').style.height=hh*kk+'px';document.querySelectorAll('.vw button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==v))}}
+function place(){{const m=matchMedia('(max-width:900px)').matches;if(m)v='m';const z=$('zayavka'),p=m?$('slot'):$('pn');if(z.parentNode!=p)p.append(z);fit()}}
+F.onload=put;$('nm').oninput=()=>{{first();put()}};$('ch').onchange=e=>{{first();d=e.target.value;load()}};document.querySelectorAll('.vw button').forEach(b=>b.onclick=()=>{{v=b.dataset.v;fit()}});
+addEventListener('resize',place);place();load();
+$('zayavka').addEventListener('submit',e=>{{e.preventDefault();lead($('zayavka'),{{'Какой сайт нужен':DN[d],'О бизнесе':nm(),'Пример':location.origin+'/primerka/'+d+'/?n='+encodeURIComponent(nm())}},'Заявка из примерки')}});
+$('sh').onclick=async()=>{{const u=location.origin+'/primerka/'+d+'/?n='+encodeURIComponent(nm());try{{if(navigator.share&&matchMedia('(max-width:900px)').matches)await navigator.share({{title:nm(),url:u}});else{{await navigator.clipboard.writeText(u);$('sh').textContent='Ссылка скопирована'}}goal('primerka_share')}}catch(_){{}}}};
+new IntersectionObserver(e=>{{$('mb').style.visibility=e[0].isIntersecting?'hidden':''}}).observe($('zayavka'));
+if(location.hash=='#zayavka')setTimeout(()=>$('zayavka').scrollIntoView(),400);
+}})();</script></body></html>'''
+(R/'index.html').write_text(doc,encoding='utf8');print('страница готова')
