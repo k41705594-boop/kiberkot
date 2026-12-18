@@ -7,7 +7,7 @@ const ROOT = path.join(__dirname, '..'), SITE = 'https://xn--90aogcl.site';
 const SRC = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const blk = n => { const m = SRC.match(new RegExp('<!--\\[' + n + '\\]-->([\\s\\S]*?)<!--\\[/' + n + '\\]-->')); if (!m) throw new Error('нет блока ' + n); return m[1].trim(); };
 const B = Object.fromEntries(['fonts', 'css', 'metrika', 'nav', 'reviews', 'process', 'final', 'fx'].map(n => [n, blk(n)]));
-B.nav = B.nav.replace('href="#top"', 'href="/"').replace('href="#prices"', 'href="/#prices"');
+B.nav = B.nav.replace('href="#top"', 'href="/"').replace(/href="#(prices|about|why|seo)"/g, 'href="/#$1"');
 
 const W = {
   refresh: ['https://rsspa.ru/', 'refresh-space.jpg', 'Refresh space', 'Массажный салон · онлайн-запись', 'rsspa.ru'],
@@ -172,7 +172,7 @@ ${B.nav}
 <section class="sec paper" style="padding-top:140px">
   <div class="wrap doc">
     <h1>Политика конфиденциальности</h1>
-    <p>Студия BLINK (далее — «мы») уважает вашу приватность. Здесь коротко о том, какие данные мы получаем через сайт блинк.site и что с ними делаем.</p>
+    <p>Студия BLINK — Расторгуев Кирилл Владиславович, ИНН 540202794098 (далее — «мы») — уважает вашу приватность. Здесь коротко о том, какие данные мы получаем через сайт блинк.site и что с ними делаем.</p>
     <h2>Какие данные мы получаем</h2>
     <ul><li>Имя и номер телефона, которые вы указываете в форме заявки или расчёта стоимости.</li><li>Удобный способ связи и то, что вы сами написали о своём бизнесе.</li><li>Источник перехода на сайт (например, рекламное объявление) и обезличенную статистику посещений, которую собирает Яндекс Метрика с помощью файлов cookie.</li></ul>
     <h2>Зачем</h2>
@@ -182,7 +182,7 @@ ${B.nav}
     <h2>Ваши права</h2>
     <p>Вы можете в любой момент попросить уточнить или удалить свои данные и отозвать согласие на их обработку — напишите или позвоните нам.</p>
     <h2>Контакты</h2>
-    <p>Студия BLINK, Москва. Телефон и WhatsApp: <a href="tel:+79168899364">+7 916 889-93-64</a>, Telegram: <a href="https://t.me/blink_studi" target="_blank" rel="noopener">@blink_studi</a>.</p>
+    <p>Оператор персональных данных — Расторгуев Кирилл Владиславович (студия BLINK), ИНН 540202794098, Москва. Телефон и WhatsApp: <a href="tel:+79168899364">+7 916 889-93-64</a>, Telegram: <a href="https://t.me/blink_studi" target="_blank" rel="noopener">@blink_studi</a>.</p>
     <p style="margin-top:40px"><a class="btn blk sm" href="/" style="text-decoration:none">← На главную</a></p>
   </div>
 </section>

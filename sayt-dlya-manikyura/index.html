@@ -294,6 +294,83 @@ dialog.md .sheet{max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavio
  .its{grid-template-columns:1fr}.its li{padding:18px 0}
  html.js .rv{opacity:1;transform:none;transition:none}
 }
+/* главная: первый экран с формой */
+.hero.hm .g{grid-template-columns:minmax(0,1fr) minmax(0,470px);grid-template-areas:"t f" "x f";grid-template-rows:auto 1fr;gap:0 64px;align-items:start}
+.hm .ht{grid-area:t}.hm .hf{grid-area:f;margin-top:6px}.hm .hx{grid-area:x}
+.hm h1{font-size:clamp(48px,6.7vw,106px)}
+.hm .cta{margin-top:30px}
+.pl2{color:#fff;font-weight:600;display:inline-block;padding:10px 0;border-bottom:1px solid var(--lnd)}
+.hf{padding:0;overflow:hidden;box-shadow:0 50px 100px -40px #000}
+.hf .fb,.hf .ok{padding:clamp(20px,2.4vw,30px)}
+.hf .ok{padding-top:44px;padding-bottom:40px}
+.rc{display:grid;grid-template-columns:auto auto 1fr;gap:0;border-bottom:1px dashed var(--ln);background:#fff}
+.rc span{padding:13px 18px 12px;font:500 10.5px/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--mut);border-right:1px dashed var(--ln)}
+.rc span:last-child{border-right:0}
+.rc b{display:block;margin-top:7px;font:400 21px/1 var(--serif);letter-spacing:0;text-transform:none;color:var(--txt);white-space:nowrap}
+.rc span:last-child b{color:var(--red2)}
+.fh{font-size:clamp(30px,2.7vw,38px);line-height:1}
+.hf .s{margin:10px 0 18px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hf .fl{gap:13px}.hf .ch span{padding:9px 14px}
+
+/* о студии */
+.ab{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(30px,5vw,80px);align-items:start}
+.lead{font-size:clamp(18px,1.5vw,21px);line-height:1.55;color:var(--mut);max-width:680px;margin:26px 0 50px}
+.ab .fo{padding-top:40px;border-top:1px solid var(--ln)}
+.ab .fo .av{width:clamp(64px,6vw,84px);font-size:clamp(34px,3.4vw,46px)}
+.ab .fo blockquote{font-size:clamp(23px,2.3vw,32px);line-height:1.25}
+.rq{background:var(--card);border:1px solid var(--ln);border-radius:var(--r);padding:8px 28px;position:sticky;top:104px}
+.rq div{padding:18px 0;border-top:1px solid var(--ln)}.rq div:first-child{border-top:0}
+.rq dt{font:500 11.5px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:7px}
+.rq dd{font:400 23px/1.2 var(--serif)}
+.rq a{border-bottom:1px solid var(--ln)}
+
+/* преимущества */
+.adv{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--txt);counter-reset:a}
+.adv>div{counter-increment:a;padding:28px 34px 38px 0;border-bottom:1px solid var(--ln)}
+.adv>div::before{content:"0" counter(a);display:block;font:500 13px/1 var(--sans);color:var(--red2);margin-bottom:38px}
+.adv h3{font-size:clamp(27px,2.5vw,35px);line-height:1.05;margin-bottom:12px}
+.adv p{font-size:16px;color:var(--mut);max-width:340px}
+.adv+.nx{margin-top:40px}
+
+/* seo */
+.so{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,80px);align-items:start}
+.sn small{display:block;font:500 11.5px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mutd);margin-bottom:16px}
+.sr{background:var(--card);color:var(--txt);border-radius:var(--r);padding:26px 28px 28px}
+.su{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.su i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--red);display:grid;place-items:center;font-style:normal;font-size:17px}
+.su span{font-size:14.5px;line-height:1.3}.su em{display:block;font-style:normal;font-size:12.5px;color:var(--mut)}
+.sr b{display:block;font:400 clamp(24px,2.2vw,30px)/1.15 var(--serif);color:var(--red2);margin-bottom:10px}
+.sr p{font-size:15px;color:var(--mut)}
+.sq{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.sq span{font-size:13px;padding:7px 13px;border:1px solid var(--ln);border-radius:99px}
+.nt{margin-top:22px;font-size:15px;color:var(--mutd);max-width:460px}
+.sl{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 40px;border-top:1px solid var(--lnd)}
+.sl li{padding:20px 0 22px 30px;border-bottom:1px solid var(--lnd);font:400 22px/1.2 var(--serif);position:relative}
+.sl li::before{content:"✳";position:absolute;left:0;top:22px;color:var(--red);font:400 15px/1 var(--sans)}
+.sl small{display:block;font:400 14.5px/1.45 var(--sans);color:var(--mutd);margin-top:7px}
+
+/* телефон поверх скриншота работы */
+.sw{position:relative}
+.mp{position:absolute;right:5%;bottom:-18px;width:21%;border-radius:20px;border:5px solid #1d1a17;background:#1d1a17;overflow:hidden;box-shadow:0 30px 50px -20px #000,0 0 0 1px rgba(255,255,255,.14);transition:transform .5s var(--ease)}
+.mp img{width:100%;aspect-ratio:390/690;object-fit:cover;object-position:top;border-radius:15px}
+.wk:hover .mp{transform:translateY(-10px)}
+.wk.big .cp{padding-top:30px}
+.ftl{font-size:13.5px;color:var(--mutd);margin-bottom:22px}
+
+@media(max-width:1080px){
+ .hero.hm .g{grid-template-columns:1fr;grid-template-areas:"t" "f" "x";gap:0}.hm .hf{margin-top:28px;max-width:560px}
+ .ab,.so{grid-template-columns:1fr}.rq{position:static}
+ .adv{grid-template-columns:1fr 1fr}
+}
+@media(max-width:720px){
+ .hm h1{font-size:clamp(46px,13.4vw,60px);margin:18px 0 16px}.hm .sub{font-size:16.5px}
+ .hm .hf{margin-top:24px}.rc span{padding:11px 12px 10px;font-size:9.5px}.rc b{font-size:18px}
+ .f2{grid-template-columns:1fr}.hm .cta{margin-top:22px}.hm .cta .ar{display:none}.dl{display:none}.hf .ch{gap:7px}.hf .ch span{padding:9px 12px;font-size:14px}
+ .lead{margin:20px 0 34px}.ab .fo{padding-top:28px}.rq{padding:4px 20px}.rq dd{font-size:21px}
+ .adv{grid-template-columns:1fr}.adv>div{padding:22px 0 26px}.adv>div::before{margin-bottom:16px}
+ .sl{grid-template-columns:1fr}.sl li{font-size:20px;padding:16px 0 18px 28px}.sl li::before{top:18px}.sr{padding:22px}
+ .mp{width:25%;border-width:4px;border-radius:15px;bottom:-12px}.mp img{border-radius:11px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html.js .rv{opacity:1;transform:none}}
 </style>
 <script>document.documentElement.classList.add('js');(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r)return}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114879700,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
@@ -303,7 +380,7 @@ dialog.md .sheet{max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavio
 
 <header class="nav" id="nav"><div class="wrap in">
   <a class="logo" href="/" aria-label="BLINK — на главную">BLINK<i>✳</i></a>
-  <nav><a href="#works">Работы</a><a href="#process">Как работаем</a><a href="/#prices">Цены</a><a href="#faq">Вопросы</a></nav>
+  <nav><a href="/#about">О студии</a><a href="/#why">Преимущества</a><a href="/#seo">SEO</a><a href="/#prices">Цены</a><a href="#works">Работы</a><a href="#faq">Вопросы</a><a href="/primerka/">Примерка</a></nav>
   <a class="ph" href="tel:+79168899364">+7 916 889-93-64</a>
   <a class="btn hot sm" href="#order">Получить демо</a>
 </div></header>
@@ -352,6 +429,8 @@ dialog.md .sheet{max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavio
     <div class="qts">
       <blockquote class="qt rv"><p>Нужен был сайт для СПА-студии. Кирилл учёл все пожелания и создал именно то, что мы хотели. Работу выполнил очень быстро, а все правки вносил оперативно. Кирилл — отличный специалист, с которым приятно общаться. Рекомендую!</p><footer><b>Михаил</b> · массажный салон Refresh space</footer></blockquote>
       <blockquote class="qt rv"><p>Большое спасибо Кириллу и студии BLINK за шикарную работу! Очень быстро, качественно и профессионально</p><footer><b>Руслан</b> · мастерская «Подкаблучник»</footer></blockquote>
+      <blockquote class="qt rv"><p>Всё очень понравилось! Сайт получился красивым и удобным, дизайн — именно то, что хотелось. Спасибо, всё здорово!</p><footer><b>Екатерина</b> · кондитерская «Кот Мука»</footer></blockquote>
+      <blockquote class="qt rv"><p>Спасибо большое Кириллу, сайт очень понравился! Сделали всё так, как я и хотел, как задумывал.</p><footer><b>Владелец</b> · шиномонтаж MAKTYRE</footer></blockquote>
     </div>
     <div class="nx rv"><span>Покажем, как будет выглядеть ваш сайт, — бесплатно.</span><a class="btn hot" href="#order">Получить демо <span class="ar">→</span></a></div>
   </div>
@@ -430,6 +509,7 @@ dialog.md .sheet{max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavio
         <a href="/sayt-dlya-barbershopa/">Сайт для барбершопа</a><a href="/sayt-dlya-salona-krasoty/">Сайт для салона красоты</a><a href="/sayt-dlya-manikyura/">Сайт для маникюра</a><a href="/sayt-dlya-massazhista/">Сайт для массажиста</a><a href="/sayt-dlya-konditerskoy/">Сайт для кондитерской</a><a href="/sayt-dlya-remonta-obuvi/">Сайт для ремонта обуви</a><a href="/sayt-dlya-avtoservisa/">Сайт для автосервиса</a><a href="/sayt-vizitka/">Сайт-визитка</a><a href="/zakazat-lending/">Заказать лендинг</a><a href="/bot-dlya-zapisi-klientov/">Бот для записи</a>
       </div>
       <div class="mark" aria-hidden="true">BLINK</div>
+      <p class="ftl">Расторгуев Кирилл Владиславович · ИНН 540202794098 · Москва</p>
       <div class="lg"><span>© 2026 BLINK — студия сайтов для бизнеса</span><span>Москва и онлайн · ежедневно 9:00–22:00</span><a href="/privacy/">Политика конфиденциальности</a><a href="#top">Наверх ↑</a></div>
     </footer>
   </div>
@@ -539,10 +619,10 @@ const hide=d=>{d.close?d.close():d.removeAttribute('open')};
 const val=(form,n)=>(form.querySelector('input[name='+n+']:checked')||{}).value||'—';
 
 /* форма заявки: одна разметка — на странице и в окне */
-const ff=$('ff'),of=$('of'),dlg=$('dlg');
+const ff=$('ff'),of=$('of'),hf=$('hf'),dlg=$('dlg');
 of.innerHTML='<button type="button" class="x" aria-label="Закрыть" data-close>×</button>'+ff.innerHTML;
-[ff,of].forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
-  lead(f,{'Как удобнее связаться':val(f,'via'),'Какой сайт нужен':val(f,'svc'),'О бизнесе':f.msg.value.trim()||'—'},'Новая заявка BLINK')}));
+[ff,of,hf].filter(Boolean).forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+  lead(f,{'Как удобнее связаться':val(f,'via'),'Какой сайт нужен':val(f,'svc'),'О бизнесе':(f.msg&&f.msg.value.trim())||'—','Форма':f===hf?'первый экран':f===of?'окно':'внизу страницы'},'Новая заявка BLINK')}));
 function openOrder(svc){fresh(of);if(svc){const r=of.querySelector('input[name=svc][value="'+svc+'"]');if(r)r.checked=true}show(dlg);goal('form_open')}
 
 /* квиз */
