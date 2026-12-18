@@ -294,83 +294,91 @@ dialog.md .sheet{max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavio
  .its{grid-template-columns:1fr}.its li{padding:18px 0}
  html.js .rv{opacity:1;transform:none;transition:none}
 }
-/* главная: первый экран с формой */
-.hero.hm .g{grid-template-columns:minmax(0,1fr) minmax(0,470px);grid-template-areas:"t f" "x f";grid-template-rows:auto 1fr;gap:0 64px;align-items:start}
-.hm .ht{grid-area:t}.hm .hf{grid-area:f;margin-top:6px}.hm .hx{grid-area:x}
-.hm h1{font-size:clamp(48px,6.7vw,106px)}
-.hm .cta{margin-top:30px}
+/* главная v3: коротко и наглядно */
 .pl2{color:#fff;font-weight:600;display:inline-block;padding:10px 0;border-bottom:1px solid var(--lnd)}
-.hf{padding:0;overflow:hidden;box-shadow:0 50px 100px -40px #000}
-.hf .fb,.hf .ok{padding:clamp(20px,2.4vw,30px)}
-.hf .ok{padding-top:44px;padding-bottom:40px}
-.rc{display:grid;grid-template-columns:auto auto 1fr;gap:0;border-bottom:1px dashed var(--ln);background:#fff}
-.rc span{padding:13px 18px 12px;font:500 10.5px/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--mut);border-right:1px dashed var(--ln)}
-.rc span:last-child{border-right:0}
-.rc b{display:block;margin-top:7px;font:400 21px/1 var(--serif);letter-spacing:0;text-transform:none;color:var(--txt);white-space:nowrap}
-.rc span:last-child b{color:var(--red2)}
-.fh{font-size:clamp(30px,2.7vw,38px);line-height:1}
-.hf .s{margin:10px 0 18px}
-.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.hf .fl{gap:13px}.hf .ch span{padding:9px 14px}
+.vis .mp{left:-3%;right:auto;bottom:6px;width:25%}
+.facts span{max-width:none}
 
 /* о студии */
 .ab{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(30px,5vw,80px);align-items:start}
-.lead{font-size:clamp(18px,1.5vw,21px);line-height:1.55;color:var(--mut);max-width:680px;margin:26px 0 50px}
-.ab .fo{padding-top:40px;border-top:1px solid var(--ln)}
-.ab .fo .av{width:clamp(64px,6vw,84px);font-size:clamp(34px,3.4vw,46px)}
-.ab .fo blockquote{font-size:clamp(23px,2.3vw,32px);line-height:1.25}
-.rq{background:var(--card);border:1px solid var(--ln);border-radius:var(--r);padding:8px 28px;position:sticky;top:104px}
+.lead{font-size:clamp(18px,1.5vw,21px);line-height:1.55;color:var(--mut);max-width:560px;margin:24px 0 44px}
+.ab .fo{padding-top:36px;border-top:1px solid var(--ln)}
+.ab .fo .av{width:clamp(60px,6vw,84px);font-size:clamp(32px,3.4vw,46px)}
+.ab .fo blockquote{font-size:clamp(21px,2.3vw,32px);line-height:1.25}
+.rq{background:var(--card);border:1px solid var(--ln);border-radius:var(--r);padding:8px 28px}
 .rq div{padding:18px 0;border-top:1px solid var(--ln)}.rq div:first-child{border-top:0}
 .rq dt{font:500 11.5px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:7px}
 .rq dd{font:400 23px/1.2 var(--serif)}
-.rq a{border-bottom:1px solid var(--ln)}
 
-/* преимущества */
-.adv{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--txt);counter-reset:a}
-.adv>div{counter-increment:a;padding:28px 34px 38px 0;border-bottom:1px solid var(--ln)}
-.adv>div::before{content:"0" counter(a);display:block;font:500 13px/1 var(--sans);color:var(--red2);margin-bottom:38px}
-.adv h3{font-size:clamp(27px,2.5vw,35px);line-height:1.05;margin-bottom:12px}
-.adv p{font-size:16px;color:var(--mut);max-width:340px}
-.adv+.nx{margin-top:40px}
+/* преимущества: плитки с цифрами */
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tl>div{background:var(--card);border:1px solid var(--ln);border-radius:var(--r);padding:28px 28px 30px}
+.tl b{display:block;font:400 clamp(44px,5vw,72px)/1 var(--serif);color:var(--red2);white-space:nowrap;margin-bottom:26px}
+.tl h3{font:600 18px/1.25 var(--sans);letter-spacing:0}
+.tl p{font-size:15px;color:var(--mut);margin-top:4px}
+.tl .k{background:var(--ink);border-color:var(--ink);color:var(--cream)}.tl .k b{color:var(--red)}.tl .k p{color:var(--mutd)}
 
 /* seo */
-.so{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,80px);align-items:start}
+.so{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(26px,5vw,80px);align-items:start}
 .sn small{display:block;font:500 11.5px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mutd);margin-bottom:16px}
 .sr{background:var(--card);color:var(--txt);border-radius:var(--r);padding:26px 28px 28px}
 .su{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .su i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--red);display:grid;place-items:center;font-style:normal;font-size:17px}
 .su span{font-size:14.5px;line-height:1.3}.su em{display:block;font-style:normal;font-size:12.5px;color:var(--mut)}
-.sr b{display:block;font:400 clamp(24px,2.2vw,30px)/1.15 var(--serif);color:var(--red2);margin-bottom:10px}
-.sr p{font-size:15px;color:var(--mut)}
+.sr b{display:block;font:400 clamp(23px,2.2vw,30px)/1.15 var(--serif);color:var(--red2)}
 .sq{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.sq span{font-size:13px;padding:7px 13px;border:1px solid var(--ln);border-radius:99px}
-.nt{margin-top:22px;font-size:15px;color:var(--mutd);max-width:460px}
 .sl{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 40px;border-top:1px solid var(--lnd)}
-.sl li{padding:20px 0 22px 30px;border-bottom:1px solid var(--lnd);font:400 22px/1.2 var(--serif);position:relative}
-.sl li::before{content:"✳";position:absolute;left:0;top:22px;color:var(--red);font:400 15px/1 var(--sans)}
-.sl small{display:block;font:400 14.5px/1.45 var(--sans);color:var(--mutd);margin-top:7px}
+.sl li{padding:19px 0 19px 30px;border-bottom:1px solid var(--lnd);font:400 23px/1.2 var(--serif);position:relative}
+.sl li::before{content:"✳";position:absolute;left:0;top:23px;color:var(--red);font:400 15px/1 var(--sans)}
+.spd{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;padding-bottom:24px}.spd b{font:400 clamp(56px,7vw,104px)/.9 var(--serif);color:var(--red);white-space:nowrap}.spd span{font-size:16px;color:var(--mutd);max-width:200px;line-height:1.35}
+.nt{margin-top:34px;font-size:15px;color:var(--mutd);max-width:520px}
 
-/* телефон поверх скриншота работы */
+/* телефон поверх скриншота */
 .sw{position:relative}
 .mp{position:absolute;right:5%;bottom:-18px;width:21%;border-radius:20px;border:5px solid #1d1a17;background:#1d1a17;overflow:hidden;box-shadow:0 30px 50px -20px #000,0 0 0 1px rgba(255,255,255,.14);transition:transform .5s var(--ease)}
 .mp img{width:100%;aspect-ratio:390/690;object-fit:cover;object-position:top;border-radius:15px}
 .wk:hover .mp{transform:translateY(-10px)}
 .wk.big .cp{padding-top:30px}
 .ftl{font-size:13.5px;color:var(--mutd);margin-bottom:22px}
+.sw2{display:none}
 
 @media(max-width:1080px){
- .hero.hm .g{grid-template-columns:1fr;grid-template-areas:"t" "f" "x";gap:0}.hm .hf{margin-top:28px;max-width:560px}
- .ab,.so{grid-template-columns:1fr}.rq{position:static}
- .adv{grid-template-columns:1fr 1fr}
+ .ab,.so{grid-template-columns:1fr}
+ .tl{grid-template-columns:1fr 1fr}
 }
 @media(max-width:720px){
- .hm h1{font-size:clamp(46px,13.4vw,60px);margin:18px 0 16px}.hm .sub{font-size:16.5px}
- .hm .hf{margin-top:24px}.rc span{padding:11px 12px 10px;font-size:9.5px}.rc b{font-size:18px}
- .f2{grid-template-columns:1fr}.hm .cta{margin-top:22px}.hm .cta .ar{display:none}.dl{display:none}.hf .ch{gap:7px}.hf .ch span{padding:9px 12px;font-size:14px}
- .lead{margin:20px 0 34px}.ab .fo{padding-top:28px}.rq{padding:4px 20px}.rq dd{font-size:21px}
- .adv{grid-template-columns:1fr}.adv>div{padding:22px 0 26px}.adv>div::before{margin-bottom:16px}
- .sl{grid-template-columns:1fr}.sl li{font-size:20px;padding:16px 0 18px 28px}.sl li::before{top:18px}.sr{padding:22px}
- .mp{width:25%;border-width:4px;border-radius:15px;bottom:-12px}.mp img{border-radius:11px}
+ .sec{padding:56px 0}.h2{font-size:36px}.hd{margin-bottom:24px}.hd p{display:none}
+ h1{font-size:clamp(46px,13.4vw,60px);margin:18px 0 14px}.hero .sub{font-size:17px}
+ .cta{margin-top:24px}.cta .btn.gh{min-height:50px}
+ .hero .mic{margin-top:10px}
+ .vis{margin-top:14px;padding:22px 0 0}.vis .mp{width:27%;left:10px;bottom:-10px;border-width:4px;border-radius:15px}
+ .facts{margin-top:30px}.facts b{font-size:30px;margin-bottom:4px}.facts div{padding:16px 10px 18px 0}
+ .lead{margin:14px 0 26px;font-size:17px}.ab{gap:26px}.ab .fo{padding-top:24px;gap:16px;grid-template-columns:auto 1fr}.ab .fo .av{width:48px;font-size:26px}.ab .fo blockquote{font-size:19px;line-height:1.3}.fo .who{margin-top:14px;font-size:14.5px}
+ .rq{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;padding:6px 18px}.rq div{padding:14px 0}.rq div:first-child,.rq div:nth-child(2){grid-column:1/-1}.rq dt{font-size:10.5px;margin-bottom:5px}.rq dd{font-size:19px}
+ .tl{gap:10px}.tl>div{padding:18px 16px 20px;border-radius:18px}.tl b{font-size:34px;margin-bottom:14px}.tl h3{font-size:15.5px}.tl p{font-size:13.5px}
+ .spd{padding-bottom:16px;gap:14px}.spd b{font-size:54px}.spd span{font-size:14.5px}
+ .sr{padding:20px}.sl{gap:0 18px}.sl li{font-size:17px;padding:13px 0 13px 22px}.sl li::before{top:15px;font-size:12px}.nt{margin-top:22px;font-size:14px}
+ /* этапы: 2×2 */
+ .steps{grid-template-columns:1fr 1fr;gap:10px}.st{padding:16px 16px 18px;border-radius:18px}.st .n{font-size:11.5px}.st .n::before{font-size:18px}.st h3{font-size:21px;margin:16px 0 6px}.st p{font-size:13.5px;line-height:1.45}.st.pay p{margin-bottom:0}.st .tag{display:none}
+ /* цены: компактные строки */
+ .pr{padding:18px 0;gap:6px 16px;grid-template-columns:1fr auto;align-items:center}.pr ul,.pr .d{display:none}.pr h3{font-size:25px}.pr .p{font-size:25px;grid-row:auto}.pr .tm{grid-column:1;font-size:13.5px}.pr .btn{grid-column:2;width:auto;min-height:38px;padding:6px 16px}.pr .tg{margin-bottom:6px;font-size:11px}
+ .inc{margin-top:18px;gap:8px}.inc>div{padding:16px 18px;font-size:14.5px}
+ /* работы и отзывы листаются */
+ .wks,.wks.n3,.qts{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .wks::-webkit-scrollbar,.qts::-webkit-scrollbar{display:none}
+ .wks .wk,.wks.n3 .wk,.wks .wk.big{flex:0 0 84%;scroll-snap-align:center}
+ .wk .cp b,.wk.big .cp b{font-size:24px}.wk .cp small{font-size:13px}.wk.big .cp{padding-top:12px}
+ .wk:not(.big) .shot .tb{height:30px}.wk:not(.big) .shot .tb span{display:inline}.wk:not(.big) .shot .tb i{width:8px;height:8px}
+ .mp{width:24%;bottom:8px;right:8px;border-width:4px;border-radius:15px}.mp img{border-radius:11px}
+ .qts{margin-top:34px}.qt{flex:0 0 86%;scroll-snap-align:center;padding:22px;gap:18px}.qt p{font-size:19px}.qt::before{font-size:64px;height:22px}.qt footer{font-size:14px}
+ .sw2{display:block;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mutd);margin:14px 0 0}
+ .nx{display:none}.chk .t{font-size:17px}.pr>div:first-child{grid-column:1;grid-row:1}.pr .p{grid-column:2;grid-row:1}
+ .qz ol{display:none}.qz .a p{margin-bottom:22px;font-size:16.5px}.qz h2{font-size:36px}
+ .fq .l p{display:none}.fq .l .btn{margin-top:18px}summary{padding:16px 0;font-size:20px}summary::after{width:34px;height:34px}
+ .fin{padding-top:56px}.fin h2{font-size:40px;margin:14px 0 0}.fin .g>div>p{display:none}.cts{margin-top:22px}.cts a{padding:14px 2px;font-size:16px}
+ .ft{margin-top:50px}
 }
+.mb .wa{display:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html.js .rv{opacity:1;transform:none}}
 </style>
 <script>document.documentElement.classList.add('js');(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r)return}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114879700,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
@@ -382,7 +390,7 @@ dialog.md .sheet{max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavio
   <a class="logo" href="/" aria-label="BLINK — на главную">BLINK<i>✳</i></a>
   <nav><a href="/#about">О студии</a><a href="/#why">Преимущества</a><a href="/#seo">SEO</a><a href="/#prices">Цены</a><a href="#works">Работы</a><a href="#faq">Вопросы</a><a href="/primerka/">Примерка</a></nav>
   <a class="ph" href="tel:+79168899364">+7 916 889-93-64</a>
-  <a class="btn hot sm" href="#order">Получить демо</a>
+  <a class="btn hot sm" href="#order">Заказать сайт</a>
 </div></header>
 
 <section class="hero nh dark sec">
@@ -393,7 +401,7 @@ dialog.md .sheet{max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavio
       <p class="sub">Онлайн-запись к мастеру, прайс, фото работ и отзывы. Клиентки записываются сами — даже ночью. Сначала бесплатно собираем демо вашего сайта — платите, только если понравилось.</p>
       <div class="pb"><b><small>от</small>10 000 ₽</b><span>лендинг · с онлайн-записью — от 20 000 ₽ · срок 3–5 дней</span></div>
       <div class="cta">
-        <a class="btn hot" href="#order" data-svc="Сайт с записью">Получить демо бесплатно <span class="ar">→</span></a>
+        <a class="btn hot" href="#order" data-svc="Сайт с записью">Заказать сайт <span class="ar">→</span></a>
         <a class="btn gh" href="#quiz">Рассчитать стоимость за 1 минуту</a>
       </div>
       <p class="mic">Без предоплаты · цена и срок фиксируются до старта · на связи ежедневно 9:00–22:00</p>
@@ -432,18 +440,18 @@ dialog.md .sheet{max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavio
       <blockquote class="qt rv"><p>Всё очень понравилось! Сайт получился красивым и удобным, дизайн — именно то, что хотелось. Спасибо, всё здорово!</p><footer><b>Екатерина</b> · кондитерская «Кот Мука»</footer></blockquote>
       <blockquote class="qt rv"><p>Спасибо большое Кириллу, сайт очень понравился! Сделали всё так, как я и хотел, как задумывал.</p><footer><b>Владелец</b> · шиномонтаж MAKTYRE</footer></blockquote>
     </div>
-    <div class="nx rv"><span>Покажем, как будет выглядеть ваш сайт, — бесплатно.</span><a class="btn hot" href="#order">Получить демо <span class="ar">→</span></a></div>
+    <div class="nx rv"><span>Сначала бесплатное демо — потом оплата.</span><a class="btn hot" href="#order">Заказать сайт <span class="ar">→</span></a></div>
   </div>
 </section>
 
 <section class="sec paper" id="process">
   <div class="wrap">
-    <div class="hd rv"><div><span class="eb">Как работаем</span><h2 class="h2">От заявки до запуска — <span class="red">около 5 дней</span></h2></div><p>От вас — 15 минут на разговор и фото, если они есть. Тексты, дизайн, разработку и запуск делаем сами, внутри студии.</p></div>
+    <div class="hd rv"><div><span class="eb">Как работаем</span><h2 class="h2">Запуск за <span class="red">≈ 5 дней</span></h2></div><p>От вас — 15 минут и фото. Остальное делаем сами.</p></div>
     <div class="steps">
-      <div class="st rv"><div class="n">день 1</div><h3>Заявка и разговор</h3><p>Созваниваемся на 15 минут или списываемся в мессенджере: услуги, цены, что важно показать. Называем цену и срок.</p></div>
-      <div class="st rv"><div class="n">день 1–2</div><h3>Бесплатное демо</h3><p>Собираем демо вашего сайта и присылаем ссылку. Открываете с телефона и видите, как всё будет работать.</p></div>
-      <div class="st rv"><div class="n">день 2–4</div><h3>Правки</h3><p>Меняем тексты, фото и блоки, пока не скажете «да». Цена и срок при этом остаются прежними.</p></div>
-      <div class="st pay rv"><div class="n">день 3–5</div><h3>Запуск и оплата</h3><p>Подключаем домен, настраиваем поиск и Метрику. Вы принимаете сайт — и только тогда платите.</p><span class="tag">Оплата — только здесь</span></div>
+      <div class="st rv"><div class="n">день 1</div><h3>Разговор</h3><p>15 минут. Называем цену и срок.</p></div>
+      <div class="st rv"><div class="n">день 1–2</div><h3>Бесплатное демо</h3><p>Присылаем ссылку на ваш сайт.</p></div>
+      <div class="st rv"><div class="n">день 2–4</div><h3>Правки</h3><p>Меняем, пока не скажете «да».</p></div>
+      <div class="st pay rv"><div class="n">день 3–5</div><h3>Запуск и оплата</h3><p>Принимаете сайт — тогда платите.</p><span class="tag">Оплата — только здесь</span></div>
     </div>
   </div>
 </section>
@@ -466,7 +474,7 @@ dialog.md .sheet{max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavio
       <div>
         <span class="eb">Заявка</span>
         <h2>Покажем ваш сайт <span class="red">до оплаты</span></h2>
-        <p>Оставьте заявку — свяжемся в течение 15 минут в рабочее время, зададим пару вопросов и соберём бесплатное демо. Ни к чему не обязывает.</p>
+        <p>Свяжемся в течение 15 минут в рабочее время.</p>
         <div class="cts">
           <a href="tel:+79168899364"><span>Позвонить</span><b>+7 916 889-93-64</b></a>
           <a href="https://wa.me/79168899364" target="_blank" rel="noopener"><span>WhatsApp</span><b>Написать ↗</b></a>
@@ -476,8 +484,8 @@ dialog.md .sheet{max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavio
       </div>
       <form class="sheet" id="ff" novalidate>
         <div class="fb">
-          <h3>Получите демо <span class="red">бесплатно</span></h3>
-          <p class="s">Без предоплаты. Платите, только если сайт понравился.</p>
+          <h3>Заказать <span class="red">сайт</span></h3>
+          <p class="s">Сначала бесплатное демо. Оплата после приёмки.</p>
           <div class="fl">
             <label class="fd">Как вас зовут<input name="name" autocomplete="name" placeholder="Анна"></label>
             <label class="fd">Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00"></label>
@@ -495,9 +503,8 @@ dialog.md .sheet{max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavio
               <label><input type="radio" name="svc" value="Telegram-бот"><span>Бот</span></label>
               <label><input type="radio" name="svc" value="Пока не знаю" checked><span>Пока не знаю</span></label>
             </div></div>
-            <label class="fd">Пара слов о бизнесе — по желанию<textarea name="msg" placeholder="Например: барбершоп в Марьино, нужна онлайн-запись"></textarea></label>
             <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <button class="btn hot wd" type="submit"><span class="bt">Получить демо бесплатно</span> <span class="ar">→</span></button>
+            <button class="btn hot wd" type="submit"><span class="bt">Заказать сайт</span> <span class="ar">→</span></button>
             <small class="cn">Нажимая кнопку, вы соглашаетесь на <a href="/privacy/" target="_blank">обработку персональных данных</a> для связи по заявке.</small>
           </div>
         </div>
@@ -515,9 +522,9 @@ dialog.md .sheet{max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavio
   </div>
 </section>
 
-<div class="mb" id="mb"><a class="btn hot" href="#order">Получить демо бесплатно <span class="ar">→</span></a><a class="btn wa" href="https://wa.me/79168899364" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.2 7.6 8 8.4c-.5 1.500.4 3.500 2 5.200s3.700 2.700 5.300 2.200l.9-1.100-2-1.400-1 .7c-.9-.4-2-1.500-2.500-2.500l.7-.9z" fill="currentColor"/></svg></a></div>
+<div class="mb" id="mb"><a class="btn hot" href="#order">Заказать сайт <span class="ar">→</span></a></div>
 
-<dialog class="md" id="dlg" aria-label="Заявка на бесплатное демо"><form class="sheet" id="of" novalidate></form></dialog>
+<dialog class="md" id="dlg" aria-label="Заказать сайт"><form class="sheet" id="of" novalidate></form></dialog>
 
 <dialog class="md" id="qz" aria-label="Расчёт стоимости сайта"><form class="sheet" id="qf" novalidate>
   <button type="button" class="x" aria-label="Закрыть" data-close>×</button>

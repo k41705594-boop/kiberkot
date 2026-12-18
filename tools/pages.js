@@ -113,7 +113,7 @@ ${B.nav}
       <p class="sub">${esc(p.lead)} Сначала бесплатно собираем демо вашего сайта — платите, только если понравилось.</p>
       <div class="pb"><b><small>от</small>${p.price} ₽</b><span>${esc(p.note)} · срок ${p.term}</span></div>
       <div class="cta">
-        <a class="btn hot" href="#order" data-svc="${p.svc}">Получить демо бесплатно <span class="ar">→</span></a>
+        <a class="btn hot" href="#order" data-svc="${p.svc}">Заказать сайт <span class="ar">→</span></a>
         <a class="btn gh" href="#quiz">Рассчитать стоимость за 1 минуту</a>
       </div>
       <p class="mic">Без предоплаты · цена и срок фиксируются до старта · на связи ежедневно 9:00–22:00</p>
