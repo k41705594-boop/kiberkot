@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#040a18">
+<title>ARDE FAIN — скоро</title>
+<meta name="description" content="ARDE FAIN — игра для Android. До выхода осталось совсем немного.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@300;600&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --abyss:#040a18;      /* ночь подо льдом */
+  --deep:#0b1d3d;       /* толща льда */
+  --ice:#9fd3ff;        /* голубой лёд с логотипа */
+  --frost:#eaf6ff;      /* иней */
+  --crown:#d9aa4a;      /* золото короны */
+  --mute:#7f9cc0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--abyss);color:var(--frost);
+  font:500 18px/1.5 "Cormorant Garamond",Georgia,serif;
+  -webkit-font-smoothing:antialiased;overflow:hidden;
+}
+/* холодный свет сверху, как сквозь толщу льда */
+.sky{position:fixed;inset:0;background:
+  radial-gradient(120% 70% at 50% 28%,#123266 0%,#0a1a38 38%,var(--abyss) 72%);}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+/* иней, нарастающий от краёв */
+.frost{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+
+.stage{
+  position:relative;z-index:2;height:100%;min-height:100svh;
+  display:grid;grid-template-rows:1fr auto auto auto auto 1.15fr auto;justify-items:center;
+  padding:calc(env(safe-area-inset-top) + 18px) 20px calc(env(safe-area-inset-bottom) + 14px);
+  text-align:center;
+}
+.logo{
+  grid-row:2;
+  width:min(92vw,560px);aspect-ratio:542/397;
+  filter:drop-shadow(0 18px 40px #000a);
+  animation:rise 2.2s cubic-bezier(.2,.8,.2,1) .4s both;
+}
+.logo img{width:100%;height:100%;object-fit:contain;display:block}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.when{grid-row:3;margin-top:clamp(6px,2vh,22px);font-style:italic;font-size:clamp(18px,2.4vw,22px);color:var(--mute);
+  animation:fade 1.4s ease 1.6s both}
+.when b{font-weight:500;color:var(--frost)}
+
+.timer{grid-row:4;display:flex;align-items:flex-start;gap:clamp(4px,1.6vw,22px);margin-top:clamp(4px,1vh,10px);
+  animation:fade 1.6s ease 1.9s both}
+.u{display:flex;flex-direction:column;align-items:center;min-width:2.2ch}
+.n{
+  font:300 clamp(64px,17vw,168px)/.92 "Big Shoulders Display",Impact,sans-serif;
+  font-variant-numeric:tabular-nums;letter-spacing:.01em;
+  background:linear-gradient(180deg,#ffffff 0%,var(--frost) 30%,var(--ice) 62%,#3d78c2 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 18px #6fb6ff33);
+}
+.u small{font-style:italic;font-size:clamp(15px,2vw,19px);color:var(--mute);margin-top:4px}
+/* кристалл-разделитель цвета короны */
+.sep{width:7px;height:7px;background:var(--crown);transform:rotate(45deg);margin-top:clamp(30px,8vw,76px);opacity:.85}
+
+.cta{grid-row:5;margin-top:clamp(26px,5vh,48px);
+  font:500 21px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.02em;
+  color:var(--frost);background:#0b1d3d99;border:1px solid #9fd3ff55;
+  padding:16px 34px 17px;border-radius:2px;cursor:default;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  animation:fade 1.4s ease 2.3s both;position:relative}
+.cta:before,.cta:after{content:"";position:absolute;top:50%;width:18px;height:1px;background:var(--crown);opacity:.7}
+.cta:before{right:100%;margin-right:10px}.cta:after{left:100%;margin-left:10px}
+
+.mark{grid-row:7;font-size:14px;font-style:italic;color:#6a84a8}
+.mark a{color:inherit;text-underline-offset:3px;text-decoration-color:#6a84a866}
+.mark a:hover,.mark a:focus-visible{color:var(--frost)}
+:focus-visible{outline:1px solid var(--ice);outline-offset:4px}
+
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.96);filter:blur(6px) drop-shadow(0 18px 40px #000a)}}
+@keyframes fade{from{opacity:0}}
+
+@media (min-width:900px){
+  .logo{width:min(62vh,600px)}
+}
+@media (max-height:700px){.logo{width:min(80vw,52vh)}}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<canvas class="frost" id="frost" aria-hidden="true"></canvas>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<main class="stage">
+  <div class="logo"><img src="logo.webp" alt="ARDE FAIN" width="542" height="397" fetchpriority="high"></div>
+  <h1>ARDE FAIN</h1>
+  <p class="when">До выхода игры, <b id="date"></b></p>
+  <div class="timer" role="timer" aria-live="off" aria-label="Обратный отсчёт до выхода игры">
+    <div class="u"><span class="n" id="d">00</span><small id="dl">дней</small></div>
+    <i class="sep"></i>
+    <div class="u"><span class="n" id="h">00</span><small id="hl">часов</small></div>
+    <i class="sep"></i>
+    <div class="u"><span class="n" id="m">00</span><small id="ml">минут</small></div>
+    <i class="sep"></i>
+    <div class="u"><span class="n" id="s">00</span><small id="sl">секунд</small></div>
+  </div>
+  <button class="cta" type="button" aria-disabled="true">Скоро в Android</button>
+  <p class="mark">Демо от студии <a href="https://xn--90aogcl.site/">BLINK</a></p>
+</main>
+
+<script>
+/* Дата выхода — меняется здесь. Время московское (UTC+3). */
+const RELEASE = "2027-02-01T00:00:00+03:00";
+
+const T = new Date(RELEASE).getTime();
+const $ = id => document.getElementById(id);
+const plural = (n, f) => f[(n%10==1&&n%100!=11)?0:(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?1:2];
+const p2 = n => String(n).padStart(2,"0");
+$("date").textContent = new Date(T).toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric",timeZone:"Europe/Moscow"}).replace(" г.","");
+function tick(){
+  let left = Math.max(0, Math.floor((T - Date.now())/1000));
+  const d = Math.floor(left/86400), h = Math.floor(left%86400/3600), m = Math.floor(left%3600/60), s = left%60;
+  $("d").textContent = d<100 ? p2(d) : d;  $("dl").textContent = plural(d,["день","дня","дней"]);
+  $("h").textContent = p2(h);  $("hl").textContent = plural(h,["час","часа","часов"]);
+  $("m").textContent = p2(m);  $("ml").textContent = plural(m,["минута","минуты","минут"]);
+  $("s").textContent = p2(s);  $("sl").textContent = plural(s,["секунда","секунды","секунд"]);
+}
+tick(); setInterval(tick, 1000);
+
+/* Иней: ледяные кристаллы растут от краёв экрана */
+(function(){
+  const c = $("frost"), x = c.getContext("2d");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W, H, S = [], max = 0, t0 = 0, dpr = Math.min(devicePixelRatio||1, 2), seed = 11;
+  const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
+  function branch(px, py, a, len, depth, d0){
+    // прямой луч кристалла, от него под 60° — короткие иглы (как морозный узор)
+    const qx = px + Math.cos(a)*len, qy = py + Math.sin(a)*len, d1 = d0 + len;
+    S.push([px, py, qx, qy, d0, d1, depth]); max = Math.max(max, d1);
+    if(depth <= 0 || len < 4) return;
+    const steps = 3 + Math.floor(rnd()*3);
+    for(let i = 1; i <= steps; i++){
+      const k = i/(steps+1), sl = len*(1-k)*(.5 + rnd()*.25);
+      const bx = px + (qx-px)*k, by = py + (qy-py)*k;
+      if(rnd() < .85) branch(bx, by, a + 1.047, sl, depth-1, d0 + len*k);
+      if(rnd() < .85) branch(bx, by, a - 1.047, sl, depth-1, d0 + len*k);
+    }
+  }
+  function build(){
+    W = innerWidth; H = innerHeight; S = []; max = 0; seed = 11;
+    c.width = W*dpr; c.height = H*dpr; x.setTransform(dpr,0,0,dpr,0,0);
+    const L = Math.min(W, H) * .13, n = Math.round((W + H) / 60);
+    for(let i = 0; i < n; i++){
+      // ближе к углам кристаллов больше
+      let u = rnd(); u = u < .5 ? (u*2)**1.8/2 : 1 - ((1-u)*2)**1.8/2;
+      const side = i % 4, corner = Math.min(u, 1-u);
+      const len = L * (.5 + rnd()*.7) * (1.5 - corner*2.2);
+      let px, py, a;
+      if(side === 0){ px = u*W; py = 0;  a = Math.PI/2; }
+      else if(side === 1){ px = W; py = u*H; a = Math.PI; }
+      else if(side === 2){ px = u*W; py = H; a = -Math.PI/2; }
+      else { px = 0; py = u*H; a = 0; }
+      branch(px, py, a + (rnd()-.5)*1.3, len, 2, 0);
+    }
+  }
+  function draw(p){
+    x.clearRect(0,0,W,H);
+    const lim = p * max;
+    x.lineCap = "round";
+    for(const [ax, ay, bx, by, d0, d1, dep] of S){
+      if(d0 > lim) continue;
+      const k = Math.min(1, (lim - d0) / (d1 - d0));
+      x.strokeStyle = `rgba(222,240,255,${.22 + dep*.14})`;
+      x.lineWidth = .6 + dep*.35;
+      x.beginPath(); x.moveTo(ax, ay); x.lineTo(ax + (bx-ax)*k, ay + (by-ay)*k); x.stroke();
+    }
+  }
+  function frame(t){
+    if(!t0) t0 = t;
+    const p = Math.min(1, (t - t0) / 2600), e = 1 - (1-p)**3;
+    draw(e); if(p < 1) requestAnimationFrame(frame);
+  }
+  build();
+  if(still) draw(1); else requestAnimationFrame(frame);
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { build(); draw(1); }, 150); });
+})();
+
+/* Медленный снег */
+(function(){
+  const c = $("snow"), x = c.getContext("2d");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W, H, F = [], dpr = Math.min(devicePixelRatio||1, 2);
+  function size(){
+    W = innerWidth; H = innerHeight; c.width = W*dpr; c.height = H*dpr; x.setTransform(dpr,0,0,dpr,0,0);
+    const n = Math.round(Math.min(110, W*H/9000));
+    F = Array.from({length:n}, () => ({x:Math.random()*W, y:Math.random()*H, r:Math.random()**2*2.4+.5,
+      v:Math.random()*.35+.15, a:Math.random()*Math.PI*2, o:Math.random()*.5+.25}));
+  }
+  function draw(){
+    x.clearRect(0,0,W,H);
+    for(const f of F){
+      x.globalAlpha = f.o; x.fillStyle = "#eaf6ff";
+      x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.283); x.fill();
+      if(still) continue;
+      f.y += f.v*(1+f.r*.4); f.a += .006; f.x += Math.sin(f.a)*.25;
+      if(f.y > H+4){ f.y = -4; f.x = Math.random()*W; }
+    }
+    if(!still) requestAnimationFrame(draw);
+  }
+  size(); draw(); addEventListener("resize", () => { size(); if(still) draw(); });
+})();
+</script>
+</body>
+</html>
