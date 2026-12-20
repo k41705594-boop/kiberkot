@@ -601,8 +601,11 @@ const tg=p=>{const id=p[NUM];if(tgs[id])return tgs[id];
   const txt="🔔 "+(p._subject||"Заявка с сайта")+"\n\n"+Object.keys(p).filter(k=>k[0]!=="_").map(k=>k+": "+p[k]).join("\n");
   return tgs[id]=fetch(TG,{method:"POST",keepalive:true,body:new URLSearchParams({chat_id:TGC,text:txt})}).then(r=>{if(!r.ok)throw new Error(r.status);
     fetch(TG,{method:"POST",keepalive:true,body:new URLSearchParams({chat_id:TGC,text:"☎️ Перезвонить в течение 15 минут: "+p["Имя"]+", "+p["Телефон"]})}).catch(()=>{})})};
-const deliver=p=>{const t=tg(p).then(()=>1,()=>0),m=post(p).catch(()=>post(p)).then(()=>1,()=>0);
-  return Promise.race([t.then(x=>x||m),m.then(x=>x||t)]).then(x=>{if(!x)throw new Error("fail");Promise.all([t,m]).then(()=>qdel(p[NUM]))})};
+/* основной канал: скрипт Google принимает заявку за 1–2 с и сам шлёт письма */
+const GAS="https://script.google.com/macros/s/AKfycbzKh-9XZBMCBQRwU41CVWypvpRTSHf_3GEfNmfUoB0VXRuNzSYdEHa7YD1mFm-XmFtD/exec";
+const gas=p=>fetch(GAS,{method:"POST",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)}).then(r=>{if(!r.ok)throw new Error(r.status)});
+const deliver=p=>{const ch=[gas(p),tg(p),post(p).catch(()=>post(p))].map(x=>x.then(()=>1,()=>0));
+  return new Promise((ok,no)=>{let left=ch.length,won=0;ch.forEach(c=>c.then(x=>{left--;if(x&&!won){won=1;ok()}if(!left){if(won)qdel(p[NUM]);else no(new Error("fail"))}}))})};
 /* недоставленные заявки досылаем при следующем заходе */
 setTimeout(()=>{const now=Date.now(),q=qget().filter(x=>now-x.t<2592e5);qset(q);q.filter(x=>now-x.t>9e4).forEach(x=>deliver(x.p).catch(()=>{}))},4000);
 function lead(form,fields,label){
@@ -623,7 +626,7 @@ function lead(form,fields,label){
   wa.href='https://wa.me/79168899364?text='+encodeURIComponent('Здравствуйте! Я оставил(а) заявку на сайте BLINK. '+name+', нужен: '+(fields['Какой сайт нужен']||'сайт')+'.');
   let done=false;
   const fin=()=>{if(done)return;done=true;goal('lead');body.style.display='none';ok.style.display='block';form.reset();sb.disabled=false;bt.textContent=bl;if(!form.closest('dialog'))ok.scrollIntoView({block:'center'})};
-  setTimeout(fin,3500);
+  setTimeout(fin,5000);
   deliver(p).then(fin,()=>{fin();goal('fallback_shown');msg.textContent='Связь сейчас нестабильна, и заявка может дойти с задержкой. Чтобы мы точно её получили — нажмите кнопку ниже или позвоните: +7 916 889-93-64.';wa.className='btn hot';});
   return true;
 }
